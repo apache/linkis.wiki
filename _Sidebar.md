@@ -1,6 +1,6 @@
 ## 快速使用
 
-* [如何快速安装Linkis]()
+* [如何快速安装Linkis](https://github.com/WeBankFinTech/Linkis/blob/master/docs/zh_CN/ch1/deploy.md)
 
 * [如何快速启动Linkis]()
 
