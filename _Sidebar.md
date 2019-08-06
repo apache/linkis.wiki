@@ -50,17 +50,17 @@
 
 * 异常处理规范
 
-  - [异常处理规范总纲](异常处理规范.md)
+  - [异常处理规范总纲](https://github.com/WeBankFinTech/Linkis/wiki/%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86%E8%A7%84%E8%8C%83)
   
-* [接口规范](接口规范.md)
+* [接口规范](https://github.com/WeBankFinTech/Linkis/wiki/%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83)
 
-* [日志约束规范](日志约束规范.md)
+* [日志约束规范](https://github.com/WeBankFinTech/Linkis/wiki/%E6%97%A5%E5%BF%97%E7%BA%A6%E6%9D%9F%E8%A7%84%E8%8C%83)
 
-* [并发规范](并发规范.md)
+* [并发规范](https://github.com/WeBankFinTech/Linkis/wiki/%E5%B9%B6%E5%8F%91%E8%A7%84%E8%8C%83)
 
-* [集合规范](集合规范.md)
+* [集合规范](https://github.com/WeBankFinTech/Linkis/wiki/%E9%9B%86%E5%90%88%E8%A7%84%E8%8C%83)
 
-* [路径规范](路径规范.md)
+* [路径规范](https://github.com/WeBankFinTech/Linkis/wiki/%E8%B7%AF%E5%BE%84%E8%A7%84%E8%8C%83)
 
 ## 交流贡献
 
