@@ -2,8 +2,7 @@
 
 **说明**：Linkis初始版本的开发规范较为精简，后续会随着Linkis的版本迭代不断补充和完善，欢迎各位contributor提出自己的见解和意见。
 
-
-- [规范总纲](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E5%BC%80%E5%8F%91%E6%80%BB%E7%BA%B2)
+<br>
 
 - 异常处理规范
 

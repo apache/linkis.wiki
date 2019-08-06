@@ -46,7 +46,7 @@
 
 ## 开发规范
 
-* [规范总纲](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E5%BC%80%E5%8F%91%E6%80%BB%E7%BA%B2)
+* [开发规范说明](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E5%BC%80%E5%8F%91%E6%80%BB%E7%BA%B2)
 
 * 异常处理规范
 
