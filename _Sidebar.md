@@ -52,9 +52,11 @@
 
 * [开发规范说明](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E5%BC%80%E5%8F%91%E8%A7%84%E8%8C%83%E8%AF%B4%E6%98%8E)
 
-* 异常处理规范
+* 异常规范
 
-  - [异常处理规范说明](https://github.com/WeBankFinTech/Linkis/wiki/%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86%E8%A7%84%E8%8C%83)
+  - [异常处理规范](https://github.com/WeBankFinTech/Linkis/wiki/%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86%E8%A7%84%E8%8C%83)
+  
+  - [抛出异常规范](https://github.com/WeBankFinTech/Linkis/wiki/%E6%8A%9B%E5%87%BA%E5%BC%82%E5%B8%B8%E8%A7%84%E8%8C%83)
   
 * [接口规范](https://github.com/WeBankFinTech/Linkis/wiki/%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83)
 
