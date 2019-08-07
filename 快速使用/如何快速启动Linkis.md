@@ -13,7 +13,3 @@ __启动脚本需要在安装完成之后执行__
     如下图，如您的Eureka主页出现以下微服务，则表示服务都启动成功，可以正常对外提供服务了：
     
    ![Eureka](https://github.com/WeBankFinTech/Linkis/raw/master/docs/zh_CN/images/ch1/Eureka_homepage.png)
-## 3、单个启动
-    可以到每个安装后的服务目录下的bin目录下执行start—serviceName.sh脚本进行启动，但是需要按照一定顺序启动：
-   1. 按照Eureka--》Gateway--》PublicService--》Database--》resourcemanager的顺序启动
-   2. 接着启动引擎相关的服务按照Entrance--》EngineManager的顺序启动
