@@ -11,11 +11,11 @@ Linkis在前后端进行交互的时候，定义了一套自己的接口规范�
 
 我们提供以下几个接口，方便用户快速提交执行Job，获取执行结果。
 
- - [建立WebSocket连接]()
+ - [建立WebSocket连接](https://github.com/WeBankFinTech/Linkis/wiki/%E4%B8%8A%E5%B1%82%E5%89%8D%E7%AB%AF%E5%BA%94%E7%94%A8WebSocket%E6%8E%A5%E5%85%A5%E6%96%87%E6%A1%A3#1%E5%BB%BA%E7%AB%8B%E8%BF%9E%E6%8E%A5)
 
- - [提交执行](https://github.com/WeBankFinTech/Linkis/wiki/%E4%B8%8A%E5%B1%82%E5%89%8D%E7%AB%AF%E5%BA%94%E7%94%A8HTTP%E6%8E%A5%E5%85%A5%E6%96%87%E6%A1%A3#1%E6%8F%90%E4%BA%A4%E6%89%A7%E8%A1%8C)
+ - [提交执行](https://github.com/WeBankFinTech/Linkis/wiki/%E4%B8%8A%E5%B1%82%E5%89%8D%E7%AB%AF%E5%BA%94%E7%94%A8WebSocket%E6%8E%A5%E5%85%A5%E6%96%87%E6%A1%A3#2%E6%8F%90%E4%BA%A4%E6%89%A7%E8%A1%8C)
 
- - [服务端主动推回状态、日志和进度](https://github.com/WeBankFinTech/Linkis/wiki/%E4%B8%8A%E5%B1%82%E5%89%8D%E7%AB%AF%E5%BA%94%E7%94%A8HTTP%E6%8E%A5%E5%85%A5%E6%96%87%E6%A1%A3#2%E8%8E%B7%E5%8F%96%E7%8A%B6%E6%80%81)
+ - [服务端主动推回状态、日志和进度](https://github.com/WeBankFinTech/Linkis/wiki/%E4%B8%8A%E5%B1%82%E5%89%8D%E7%AB%AF%E5%BA%94%E7%94%A8WebSocket%E6%8E%A5%E5%85%A5%E6%96%87%E6%A1%A3#3%E4%BB%BB%E5%8A%A1%E7%8A%B6%E6%80%81%E6%97%A5%E5%BF%97%E8%BF%9B%E5%BA%A6%E4%B8%BB%E5%8A%A8%E6%8E%A8%E9%80%81)
  
 
 ## 3.接口详解
