@@ -10,7 +10,7 @@
 
 * [如何编译Linkis](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E7%BC%96%E8%AF%91%E6%96%87%E6%A1%A3)
 
-* [如何安装Linkis某个服务](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%AE%89%E8%A3%85Linkis%E6%9F%90%E4%B8%AA%E6%9C%8D%E5%8A%A1)
+* [如何安装Linkis某个服务]()
 
 * [如何启动Linkis某个服务](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%90%AF%E5%8A%A8Linkis%E6%9F%90%E4%B8%AA%E6%9C%8D%E5%8A%A1)
 
