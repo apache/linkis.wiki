@@ -1,12 +1,14 @@
 ## 1、准备工作
 
-### (1) 基础软件安装(必装项请自行安装)
+### (1) 基础软件安装
+
+请自行安装基础软件。
 
 - Mysql (5.5+) : 必装
 - JDK (1.8.0_141) : 必装
-- Hadoop(**社区版3.0以下都支持，CDH版可能存在兼容性问题**) ：选装，如需使用hive\spark引擎功能则需要安装Hadoop，只使用Python无需安装 
+- Hadoop(**社区版和CDH3.0以下版本都支持**) ：选装，如需使用hive\spark引擎功能则需要安装Hadoop，只使用Python无需安装 
 - Hive(1.2.1，**内部没有测过2.0和2.0以上版本，可能存在兼容性问题**) : 选装，hive引擎节点需要安装
-- Spark(**只支持2.2.0以下，暂不支持Spark2.2以上的版本**) : 选装，Spark引擎节点需要安装
+- Spark(**只支持2.2.0以下，正在适配Spark2.2以上的版本**) : 选装，Spark引擎节点需要安装
 - Python(2.x和3.x都支持)：选装，使用python引擎时需要安装
 
   **如果您在安装过程中，发现存在兼容性问题，请您微信联系我们，我们将立马对兼容性问题进行修复。**
@@ -28,7 +30,7 @@
 
          hadoop  ALL=(ALL)       NOPASSWD: NOPASSWD: ALL
          
-3. **如果您需要使用Spark和Hive，还需在每台安装节点设置如下的全局环境变量**，
+3. **如果您需要使用Spark和Hive，还需在每台安装节点设置如下的全局环境变量（可跳过）**
   
     修改安装用户的.bash_rc，命令如下：
         
@@ -39,42 +41,30 @@
           export JAVA_HOME=/nemo/jdk1.8.0_141
           #HADOOP  
           export HADOOP_HOME=/appcom/Install/hadoop
-          export HADOOP_CONF_DIR=/appcom/config/hadoop-config    
-          #Spark
-          export SPARK_HOME=/appcom/Install/spark
-          export SPARK_CONF_DIR=/appcom/config/spark-config/spark-submit
+          export HADOOP_CONF_DIR=/appcom/config/hadoop-config
           #Hive
           export HIVE_HOME=/appcom/Install/hive
           export HIVE_CONF_DIR=/appcom/config/hive-config
-
-
-### (3) ssh免密配置
-
-
-在部署机器和其他安装机器上配置ssh免密登录，如果要在部署机上安装，需要将主机器和各个其它机器SSH打通
-
-
-## 2、编译打包（可跳过）：
-
-   ### 如果用户不想自己编译，可以直接在release页面下载安装包，本步骤可以直接跳过。
-   
-   从git获取项目代码后，使用maven打包项目安装包。   
-
-   （1） **如果您是本地第一次使用，必须在最外层工程pom.xml所在目录先执行以下命令**：
-   
-         mvn -N  install
-         
-   （2） 在最外层工程pom.xml所在目录执行以下命令
-      
-         mvn clean install
-         
-   （3） 获取安装包，在工程的assembly->target目录下：
-   
-         wedatasphere-linkis-0.6.0-dist.tar.gz
+          #Spark（**不使用Spark不需要指定下面的两个环境变量**）
+          export SPARK_HOME=/appcom/Install/spark
+          export SPARK_CONF_DIR=/appcom/config/spark-config/spark-submit
           
-## 3、安装：
 
-   先解压安装包到安装目录，并对解压后文件进行配置修改。
+
+### (3) SSH免密配置（分布式模式必须）
+
+如果您的Linkis都部署在同一台服务器上， 本步骤可以跳过。
+
+如果您的Linkis部署在多台服务器上，那么您还需要为这些服务器配置ssh免密登陆。
+
+[如何配置SSH免密登陆](https://www.jianshu.com/p/0922095f69f3)
+
+          
+## 2、安装：
+
+   从Linkis已发布的release中（[点击这里进入下载页面](https://github.com/WeBankFinTech/Linkis/releases)），下载最新安装包。
+
+   先解压安装包到安装目录，并对解压后的文件进行配置修改。
    
       tar -xvf  wedatasphere-linkis-0.6.0-dist.tar.gz
       
@@ -88,6 +78,11 @@
     WORKSPACE_USER_ROOT_PATH=/tmp/hadoop    # 指定用户根目录，一般用于存储用户的脚本文件和日志文件等，是用户的工作空间。
     HDFS_USER_ROOT_PATH=hdfs:///tmp/linkis   # 指定用户的HDFS根目录，一般用于存储Job的结果集文件
     
+    # 如果您想配合Scriptis一起使用，CDH版的Hive，还需要配置如下参数（社区版可忽略该配置）
+    HIVE_META_URL=jdbc://...   # HiveMeta元数据库的URL
+    HIVE_META_USER=   # HiveMeta元数据库的用户
+    HIVE_META_PASSWORD=    # HiveMeta元数据库的密码
+   
    ```
         
    （2）修改数据库配置 
@@ -121,6 +116,5 @@
         sh ./bin/install.sh  >install.log 2>error.log     
 
 ## 4、是否安装成功：
-   通过查看上一步产生的```install.log``` 和 ```error.log```日志文件进行查看，如果有错误信息，可以查看具体报错原因
 
-       
+   通过查看上一步产生的```install.log``` 和 ```error.log```日志文件进行查看，如果有错误信息，可以查看具体报错原因
