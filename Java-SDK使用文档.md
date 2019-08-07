@@ -78,7 +78,7 @@ public class UJESClientImplTestJ{
 ```
 运行上述的代码即可以和Linkis进行交互
 
-## 3. Scala测试代码类似：
+## 3. Scala测试代码：
 ```scala
 
 import java.util.concurrent.TimeUnit
