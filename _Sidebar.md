@@ -20,6 +20,8 @@
 
 * [Java SDK文档](https://github.com/WeBankFinTech/Linkis/wiki/Java-SDK%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
 
+* [登录文档](https://github.com/WeBankFinTech/Linkis/wiki/%E7%99%BB%E5%BD%95%E6%96%87%E6%A1%A3)
+
 * [HTTP接入文档](https://github.com/WeBankFinTech/Linkis/wiki/%E4%B8%8A%E5%B1%82%E5%89%8D%E7%AB%AF%E5%BA%94%E7%94%A8HTTP%E6%8E%A5%E5%85%A5%E6%96%87%E6%A1%A3)
 
 * [WebSocket接入文档](https://github.com/WeBankFinTech/Linkis/wiki/%E4%B8%8A%E5%B1%82%E5%89%8D%E7%AB%AF%E5%BA%94%E7%94%A8WebSocket%E6%8E%A5%E5%85%A5%E6%96%87%E6%A1%A3)
