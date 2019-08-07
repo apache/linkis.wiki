@@ -14,8 +14,6 @@
 
 * [如何启动Linkis某个服务]()
 
-* [如何查看Linkis是否启动成功]()
-
 ## 上层应用如何接入
 
 * [Java SDK文档](https://github.com/WeBankFinTech/Linkis/wiki/Java-SDK%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
