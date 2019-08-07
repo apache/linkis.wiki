@@ -36,7 +36,7 @@
 
 ## 架构文档
 
-* [总体架构设计文档]()
+* [总体架构设计介绍]()
 
 * UJES架构设计文档
 
@@ -64,14 +64,12 @@
 
 ## 交流贡献
 
-* [FAQ]()
+* [FAQ](https://github.com/WeBankFinTech/Linkis/wiki/FAQ)
 
-* [Ask a question]()
+* [Ask a question](http://stackoverflow.com/search?q=Linkis)
 
-* [Submit an issue]()
-
-* [Open a pull request]()
+* [Submit an issue](https://github.com/WeBankFinTech/Linkis/issues/new/choose)
 
 ## 发布日志
 
-* [0.6.0 release log]()
+* [0.6.0 release log](https://github.com/WeBankFinTech/Linkis/wiki/0.6.0-release-log)
