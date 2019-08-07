@@ -5,12 +5,12 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Linkis提供了方便的RestFul接口，用户使用时只要按照接口规范进行请求即可以完成和Linkis进行交互。
 
 
-#### 2.HTTP 接入
+#### 2.HTTP 接入建议
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;注意事项：Linkis项目前端接口提供了两种方式，HTTP和WebSocket。Websocket方式相比于HTTP方式具有对服务器友好，信息推送更加及时等优势，但是WebSocket在用户使用的时候可能出现断开连接的情况。
 
 数据开发IDE工具[Scriptis](https://github.com/WeBankFinTech/Scriptis)在对接Linkis时，采用了WebSocket和HTTP结合的方式，正常情况下使用websocket与Linkis进行通信，出现WebSocket断开连接的时候，就会切换为HTTP的方式与后台进行交互。
 
-##### 2.1 接口规范
+#### 3.接口规范
 
 Linkis在前后端进行交互的时候，自定义了一套自己的接口规范。
 
@@ -46,7 +46,7 @@ Linkis在前后端进行交互的时候，自定义了一套自己的接口规�
 - data：返回具体的数据。
 - message：返回请求的提示信息。如果status非0时，message返回的是错误信息，其中data有可能存在stack字段，返回具体的堆栈信息。
 
-##### 2.2 HTTP接口描述
+#### 4 HTTP接口描述
 HTTP接口需要在提交执行之后,需要采用HTTP轮询的方式请求获取作业的状态、日志、进度等信息
 
 
