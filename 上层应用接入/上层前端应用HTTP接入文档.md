@@ -11,16 +11,18 @@ Linkis在前后端进行交互的时候，定义了一套自己的接口规范�
 
 我们提供以下几个接口，方便用户快速提交执行Job，获取执行结果。
 
- - [提交执行]()
+ - [提交执行](https://github.com/WeBankFinTech/Linkis/wiki/%E4%B8%8A%E5%B1%82%E5%89%8D%E7%AB%AF%E5%BA%94%E7%94%A8HTTP%E6%8E%A5%E5%85%A5%E6%96%87%E6%A1%A3#1%E6%8F%90%E4%BA%A4%E6%89%A7%E8%A1%8C)
 
- - [获取状态]()
+ - [获取状态](https://github.com/WeBankFinTech/Linkis/wiki/%E4%B8%8A%E5%B1%82%E5%89%8D%E7%AB%AF%E5%BA%94%E7%94%A8HTTP%E6%8E%A5%E5%85%A5%E6%96%87%E6%A1%A3#2%E8%8E%B7%E5%8F%96%E7%8A%B6%E6%80%81)
  
- - [获取日志]()
+ - [获取日志](https://github.com/WeBankFinTech/Linkis/wiki/%E4%B8%8A%E5%B1%82%E5%89%8D%E7%AB%AF%E5%BA%94%E7%94%A8HTTP%E6%8E%A5%E5%85%A5%E6%96%87%E6%A1%A3#3%E8%8E%B7%E5%8F%96%E6%97%A5%E5%BF%97)
  
- - [获取进度]()
+ - [获取进度](https://github.com/WeBankFinTech/Linkis/wiki/%E4%B8%8A%E5%B1%82%E5%89%8D%E7%AB%AF%E5%BA%94%E7%94%A8HTTP%E6%8E%A5%E5%85%A5%E6%96%87%E6%A1%A3#4%E8%8E%B7%E5%8F%96%E8%BF%9B%E5%BA%A6)
  
- - [Kill任务]()
+ - [Kill任务](https://github.com/WeBankFinTech/Linkis/wiki/%E4%B8%8A%E5%B1%82%E5%89%8D%E7%AB%AF%E5%BA%94%E7%94%A8HTTP%E6%8E%A5%E5%85%A5%E6%96%87%E6%A1%A3#5kill%E4%BB%BB%E5%8A%A1)
 
+
+### 3.接口详解
 
 ### 1).提交执行
 
