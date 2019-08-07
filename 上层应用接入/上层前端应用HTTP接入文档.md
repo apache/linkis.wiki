@@ -1,57 +1,28 @@
-> Linkis 提供了方便的HTTP接口方便前端上层应用或者后台通过RestFul接口进行调用
+> Linkis 提供了方便的HTTP接口方便前端上层应用或者后台通过Restful接口进行调用
 
 
-#### 1.概述
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Linkis提供了方便的RestFul接口，用户使用时只要按照接口规范进行请求即可以完成和Linkis进行交互。
+## 1.Linkis接口规范
+
+Linkis在前后端进行交互的时候，定义了一套自己的接口规范。
+
+如果您对接口规范感兴趣，请点击这里[查看接口规范](https://github.com/WeBankFinTech/Linkis/wiki/%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83)
+
+## 2.HTTP接口汇总
+
+我们提供以下几个接口，方便用户快速提交执行Job，获取执行结果。
+
+ - [提交执行]()
+
+ - [获取状态]()
+ 
+ - [获取日志]()
+ 
+ - [获取进度]()
+ 
+ - [Kill任务]()
 
 
-#### 2.HTTP 接入建议
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;注意事项：Linkis项目前端接口提供了两种方式，HTTP和WebSocket。Websocket方式相比于HTTP方式具有对服务器友好，信息推送更加及时等优势，但是WebSocket在用户使用的时候可能出现断开连接的情况。
-
-数据开发IDE工具[Scriptis](https://github.com/WeBankFinTech/Scriptis)在对接Linkis时，采用了WebSocket和HTTP结合的方式，正常情况下使用websocket与Linkis进行通信，出现WebSocket断开连接的时候，就会切换为HTTP的方式与后台进行交互。
-
-#### 3.接口规范
-
-Linkis在前后端进行交互的时候，自定义了一套自己的接口规范。
-
-**1).URL规范**
-```
-/api/rest_j/v1/{applicationName}/.+
-/api/rest_s/v1/{applicationName}/.+
-```
-
-- rest_j表示接口符合Jersey规范
-- rest_s表示接口符合springMVC Rest规范
-- v1为服务的版本号，**版本号会随着Linkis版本进行升级**
-- {applicationName}为微服务名
-
-**2).请求规范**
-
-```json
-{
- 	"method":"/api/rest_j/v1/entrance/execute",
- 	"data":{},
-	"websocketTag":"37fcbd8b762d465a0c870684a0261c6e"
-}
-```
-
-**3).响应规范**
-
-```json
-{"method":"/api/rest_j/v1/entrance/execute","status":0, "message":"成功！","data":{}}
-```
-
-- method：返回请求的Restful API URL，主要是websocket模式需要使用。
-- status：返回状态信息，其中：-1表示没有登录，0表示成功，1表示错误，2表示验证失败，3表示没该接口的访问权限。
-- data：返回具体的数据。
-- message：返回请求的提示信息。如果status非0时，message返回的是错误信息，其中data有可能存在stack字段，返回具体的堆栈信息。
-
-#### 4 HTTP接口描述
-HTTP接口需要在提交执行之后,需要采用HTTP轮询的方式请求获取作业的状态、日志、进度等信息
-
-
-
-**1).请求执行**
+### 1).提交执行
 
 - 接口 `/api/rest_j/entrance/execute`
 
@@ -87,6 +58,7 @@ HTTP接口需要在提交执行之后,需要采用HTTP轮询的方式请求获�
 	}
 }
 ```
+
 - 请求体data中的参数描述如下
 
 
@@ -101,6 +73,7 @@ HTTP接口需要在提交执行之后,需要采用HTTP轮询的方式请求获�
                                         表1 请求体参数描述
 
 - 返回示例
+
 ```json
 {
  "method": "/api/rest_j/v1/entrance/execute",
@@ -117,10 +90,12 @@ HTTP接口需要在提交执行之后,需要采用HTTP轮询的方式请求获�
 - taskID 是表示用户提交task的唯一ID，这个ID由数据库自增生成，为Long 类型
 
 
-**2).获取状态**<br>
+### 2).获取状态
 
 - 接口 `/api/rest_j/entrance/${execID}/status`
-- 提交方式 `GET`<br>
+
+- 提交方式 `GET`
+
 - 返回示例
 
 ```json
@@ -135,11 +110,14 @@ HTTP接口需要在提交执行之后,需要采用HTTP轮询的方式请求获�
 }
 ```
 
-**3).获取日志**<br>
+### 3).获取日志
 
 - 接口 `/api/rest_j/entrance/${execID}/log?fromLine=${fromLine}&size=${size}`
+
 - 提交方式 `GET`
+
 - 请求参数fromLine是指从第几行开始获取，size是指该次请求获取几行日志
+
 - 返回示例，其中返回的fromLine需要下次日志请求的参数
 
 ```json
@@ -155,10 +133,12 @@ HTTP接口需要在提交执行之后,需要采用HTTP轮询的方式请求获�
 }
 ```
 
-**4).获取进度**<br>
+### 4).获取进度
 
 - 接口 `/api/rest_j/entrance/${execID}/progress`
+
 - 提交方式 `GET`<br>
+
 - 返回示例
 
 ```json
@@ -188,10 +168,13 @@ HTTP接口需要在提交执行之后,需要采用HTTP轮询的方式请求获�
   }
 }
 ```
-**5).kill任务**<br>
+
+### 5).kill任务
 
 - 接口 `/api/rest_j/entrance/${execID}/kill`
+
 - 提交方式 `POST`
+
 - 返回示例，其中返回的fromLine需要下次日志请求的参数
 
 ```json
