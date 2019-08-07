@@ -1,64 +1,43 @@
-> Linkis提供了WebSocket的接入方式，前端只需要按照Linkis的WebSocket规范就可以实时和Linkis进行交互，不需要通过RestFul进行轮询。
+> Linkis提供了WebSocket的接入方式，前端只需要按照Linkis的WebSocket规范就可以实时和Linkis进行交互，不需要通过Restful进行轮询。
 
 
-#### 1.接入建议
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;注意事项：Linkis项目前端接口提供了两种方式，HTTP和WebSocket。Websocket方式相比于HTTP方式具有对服务器友好，信息推送更加及时等优势，但是WebSocket在用户使用的时候可能出现断开连接的情况。
+## 1.Linkis接口规范
 
-数据开发IDE工具[Scriptis](https://github.com/WeBankFinTech/Scriptis)在对接Linkis时，采用了WebSocket和HTTP结合的方式，正常情况下使用websocket与Linkis进行通信，出现WebSocket断开连接的时候，就会切换为HTTP的方式与后台进行交互。
+Linkis在前后端进行交互的时候，定义了一套自己的接口规范。
 
-##### 2. WebSocket接口规范
+如果您对接口规范感兴趣，请点击这里[查看接口规范](https://github.com/WeBankFinTech/Linkis/wiki/%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83)
 
-**1).URL规范**
-```
-/api/rest_j/v1/{applicationName}/.+
-/api/rest_s/v1/{applicationName}/.+
-```
+## 2.WebSocket接口汇总
 
-- rest_j表示接口符合Jersey规范
-- rest_s表示接口符合springMVC Rest规范
-- v1为服务的版本号，**版本号会随着Linkis版本进行升级**
-- {applicationName}为微服务名
+我们提供以下几个接口，方便用户快速提交执行Job，获取执行结果。
 
-**2).请求规范**
+ - [建立WebSocket连接]()
 
-```json
-{
- 	"method":"/api/rest_j/v1/entrance/execute",
- 	"data":{},
-	"websocketTag":"37fcbd8b762d465a0c870684a0261c6e"
-}
-```
+ - [提交执行](https://github.com/WeBankFinTech/Linkis/wiki/%E4%B8%8A%E5%B1%82%E5%89%8D%E7%AB%AF%E5%BA%94%E7%94%A8HTTP%E6%8E%A5%E5%85%A5%E6%96%87%E6%A1%A3#1%E6%8F%90%E4%BA%A4%E6%89%A7%E8%A1%8C)
 
-**3).响应规范**
+ - [服务端主动推回状态、日志和进度](https://github.com/WeBankFinTech/Linkis/wiki/%E4%B8%8A%E5%B1%82%E5%89%8D%E7%AB%AF%E5%BA%94%E7%94%A8HTTP%E6%8E%A5%E5%85%A5%E6%96%87%E6%A1%A3#2%E8%8E%B7%E5%8F%96%E7%8A%B6%E6%80%81)
+ 
 
-```json
-{"method":"/api/rest_j/v1/entrance/execute","status":0, "message":"成功！","data":{}}
-```
+## 3.接口详解
 
-- method：返回请求的Restful API URL，主要是websocket模式需要使用。
-- status：返回状态信息，其中：-1表示没有登录，0表示成功，1表示错误，2表示验证失败，3表示没该接口的访问权限。
-- data：返回具体的数据。
-- message：返回请求的提示信息。如果status非0时，message返回的是错误信息，其中data有可能存在stack字段，返回具体的堆栈信息。
-
-
-##### 3 WebSocket接口描述
-
-
-**1).建立连接**
+### 1).建立连接
 
 此接口是为了和Linkis建立一个WebSocket连接。
 
 - `/api/rest_j/entrance/connect`
+
 - 请求方式 **GET**
-- 响应状态码 **101**<br>
 
-**2).请求执行任务**
+- 响应状态码 **101**
 
+### 2).提交执行
 
 请求执行任务是将用户的作业提交到Linkis进行执行的接口
 
 - 接口 `/api/rest_j/entrance/execute`
-- 提交方式 `POST`<br>
+
+- 提交方式 `POST`
+
 - 请求JSON示例
 
 ```json
@@ -123,14 +102,11 @@
 - taskID 是表示用户提交task的唯一ID，这个ID由数据库自增生成，为Long 类型
 
 
-**3).任务状态、日志、进度主动推送**
+### 3).任务状态、日志、进度主动推送
 
+提交执行之后，服务器会主动推送任务的状态、日志、进度等信息，您也可以用WebSocket方式去主动请求状态、日志、进度。
 
-提交执行之后，任务的状态、日志、进度等信息都会由服务器主动推送，用websocket方式去主动进行请求。
-
-请求的接口和下文中的HTTP是保持一致的，唯一不一样的是，websocket的请求shema是ws://,而HTTP的请求schema是http://。
-
-WebSocket中的接口返回的示例如下
+服务器主动推送的内容如下：
 
 - 日志
 
