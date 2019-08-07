@@ -33,7 +33,7 @@ Engine服务是指由EngineManager启动的，用于执行用户Job请求的服�
     
 4. 打开Intellij IDEA，进入Linkis工程，如下图打开DEBUG：
 
- ![DEBUG截图]()
+ ![DEBUG截图](https://github.com/WeBankFinTech/Linkis/blob/master/docs/zh_CN/images/ch5/DEBUG%E6%88%AA%E5%9B%BE.png)
  
  请注意：
  
@@ -72,7 +72,7 @@ Engine服务是指由EngineManager启动的，用于执行用户Job请求的服�
  
  4. 打开Intellij IDEA，进入Linkis工程，如下图打开DEBUG：
  
-  ![DEBUG截图]()
+  ![DEBUG截图](https://github.com/WeBankFinTech/Linkis/blob/master/docs/zh_CN/images/ch5/DEBUG%E6%88%AA%E5%9B%BE.png)
   
   请注意：
   
