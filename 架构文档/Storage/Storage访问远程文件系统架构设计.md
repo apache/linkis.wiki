@@ -16,7 +16,7 @@
 
 整个架构如下图所示：
 
-![Storage远程模式架构]()
+![Storage远程模式架构](https://github.com/WeBankFinTech/Linkis/blob/master/docs/zh_CN/images/ch4/storage/Storage%E8%BF%9C%E7%A8%8B%E6%A8%A1%E5%BC%8F%E6%9E%B6%E6%9E%84.png)
 
 ## 三、实现
 
