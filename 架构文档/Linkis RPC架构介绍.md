@@ -15,14 +15,14 @@ Linkis RPC作为底层的通信方案，将提供SDK集成到有需要的微服�
 
 作为请求调用方时，将通过Sender请求目标接收方微服务的Receiver，作为请求接收方时，将提供Receiver用来处理请求接收方Sender发送过来的请求，以便完成同步响应或异步响应。
 
-![Linkis RPC架构图](../../images/架构文档/UJES/Linkis%20RPC架构总图.png)
+![Linkis RPC架构图](https://github.com/WeBankFinTech/Linkis/blob/master/docs/zh_CN/images/ch4/Linkis%20RPC%E6%9E%B6%E6%9E%84%E6%80%BB%E5%9B%BE.png)
 
 
 ## 实现
 
 基于请求调用方的Sender体系和请求接收方的Receiver体系，构成了Linkis RPC的全部架构。
 
-![Linkis RPC详细架构图](../../images/架构文档/UJES/Linkis%20RPC详细架构图.png)
+![Linkis RPC详细架构图](https://github.com/WeBankFinTech/Linkis/blob/master/docs/zh_CN/images/ch4/Linkis%20RPC%E8%AF%A6%E7%BB%86%E6%9E%B6%E6%9E%84%E5%9B%BE.png)
 
 ### 发送端
 
@@ -79,16 +79,19 @@ abstract class Sender {
  
 - 4) 请求编码器会先将用户请求的数据（实体Bean）转换成序列化的JSON字符串，然后传递给Feign客户端生成器。
 
+
 - 5) Feign客户端生成器，生成可访问接收端Restful请求接收器的Feign客户端。
 
+
 - 6) 生成的Feign客户端，会调用服务发现管理器，获取所有的微服务列表，通过服务选择器，如果使用者在步骤1)指定的是微服务名，则通过Feign的负载均衡策略，为请求选择一个合适的接收方微服务实例进行请求转发，否则服务选择器会重写Spring Cloud Feign的FeignLoadBalancer（Feign负载均衡器），在创建LoadBalancerCommand时，指定对应的微服务实例为步骤1）获取Sender时指定的微服务实例。
+
 
 - 7) 调用Feign客户端，开始请求接收端的Restful请求接收器。
 
 
 ### 接收端
 
-接收端需要使用者实现Receiver接口，用于处理真正的业务逻辑。
+ 接收端需要使用者实现Receiver接口，用于处理真正的业务逻辑。
 
 1)	Restful请求接收器作为Linkis RPC内嵌的HTTP请求Web Service服务，负责接收发送端的请求
 
@@ -98,11 +101,11 @@ abstract class Sender {
 
 4)	请求消费器会消费请求消息队列里，已经解码的发送端请求。
 
-通过调用Receiver管理器获取一个合适的Receiver；同时通过获取到的发送端微服务信息，使用Sender生成器生成一个指向发送端的Sender。然后请求消费器将实际的请求信息和生成的发送端Sender，传给Receiver进行处理； 
+ 通过调用Receiver管理器获取一个合适的Receiver；同时通过获取到的发送端微服务信息，使用Sender生成器生成一个指向发送端的Sender。然后请求消费器将实际的请求信息和生成的发送端Sender，传给Receiver进行处理； 
 
 5)	Receiver作为用户请求的实际处理单元，要求使用者必须实现Receiver接口，完成对调用端请求的实际处理逻辑。
 
-Receiver的伪代码如下：
+ Receiver的伪代码如下：
 
 ```java
 public interface Receiver {
@@ -112,7 +115,7 @@ public interface Receiver {
 }
 ```
 
-Receiver提供了处理同步请求和异步请求的方法。
+ Receiver提供了处理同步请求和异步请求的方法。
 
 6)	 如果本次请求是异步请求，则调用Receiver的receive方法，由上层业务决定是否需要通过发送端的Sender回传响应。
 
