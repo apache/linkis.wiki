@@ -12,7 +12,7 @@ Linkis面临将多种类型的数据存储到文件里面的需求，如：将Hi
 
 Linkis定义了一种存储多种数据类型的文件存储格式Dolphin文件。
 
-![Dolphin文件格式]()
+![Dolphin文件格式](https://github.com/WeBankFinTech/Linkis/blob/master/docs/zh_CN/images/ch4/storage/Dolphin%E6%96%87%E4%BB%B6%E6%A0%BC%E5%BC%8F.png)
 
 Dolphin的文件结构如上图所示：
 
@@ -42,7 +42,7 @@ Dolphin的文件结构如上图所示：
 
 Dolphin文件的读入和写入的具体流程如下图：
 
-![Dolphin文件读写流程图]()
+![Dolphin文件读写流程图](https://github.com/WeBankFinTech/Linkis/blob/master/docs/zh_CN/images/ch4/storage/Dolphin%E6%96%87%E4%BB%B6%E8%AF%BB%E5%86%99%E6%B5%81%E7%A8%8B%E5%9B%BE.png)
 
 ### 1. 数据写入Dolphin
 
@@ -50,15 +50,17 @@ Dolphin文件的读入和写入的具体流程如下图：
 
 1、写入Dolphin文件标识
 
-2、通过序列化器（Serializer），写入Metadata（元数据）如table的列名，每列的类型，列注释等；
+2、写入数据类型Type
 
-3、传入一行数据到DolphinWriter ，DolphinWriter通过序列化器（Serializer）序列化该行数据获得该行行长和序列化后的Bytes写入到Dolphin文件；
+3、通过序列化器（Serializer），写入Metadata（元数据）如table的列名，每列的类型，列注释等；
 
-4、在写入该行数据后会更新统计信息（Statistical information），增加行记录数，更新每列最大最小值等；
+4、传入一行数据到DolphinWriter ，DolphinWriter通过序列化器（Serializer）序列化该行数据获得该行行长和序列化后的Bytes写入到Dolphin文件；
 
-4、DolphinWriter将统计信息，编码信息等组成PostData（基本信息）写入到Dolphin文件；
+5、在写入该行数据后会更新统计信息（Statistical information），增加行记录数，更新每列最大最小值等；
 
-5、写入PostData的长度，完成写入操作。
+6、DolphinWriter将统计信息，编码信息等组成PostData（基本信息）写入到Dolphin文件；
+
+7、写入PostData的长度，完成写入操作。
 
 
 ### 2. 读取Dolphin文件
@@ -73,22 +75,24 @@ Dolphin文件的读入和写入的具体流程如下图：
  
  返回，完成本次读取操作。
 
-3、如果用户希望读取数据，则先读取Metadata信息，通过解序列化器(Deserializer)封装成MetaData
+3、如果用户希望读取数据，则先读取数据类型Type。
 
-4、读取行长索引，并通过行长索引读取行bytes。并通过对应的编码器进行解码，接着通过解序列化器(Deserializer)和MetaData封装RowData；
+4、读取Metadata信息，通过Type获取解序列化器(Deserializer)，将读取的Bytes数据封装成MetaData
 
-5、将读取的RowData行内容给到用户就完成整个读取。
+5、读取行长索引，并通过行长索引读取行Bytes。通过Type获取解序列化器(Deserializer)，将Bytes转化为Record数据，将Record和MetaData封装RowData；
+
+6、将读取的RowData行内容给到用户就完成整个读取。
 
 ### 3. 跳读
 
-问：如何读取某一行？如何从多少行开始读？
+**问**：如何读取某一行？如何从多少行开始读？
 
-答： 在写入一行时会先写入行长索引，这样在读取时用户可以通过行长索引进行索引读取和跳行读取；
+**答**： 在写入一行时会先写入行长索引，这样在读取时用户可以通过行长索引进行索引读取和跳行读取；
 
 ### 4. 序列化
 
-序列化器（Serializer）会将数据序列化为byte数组，解序列化器(Deserializer)会将byte数组解析为字符串数据，实现对特殊字符的正确读写；
+序列化器(Serializer)会将数据序列化为byte数组，解序列化器(Deserializer)会将byte数组解析为字符串数据，实现对特殊字符的正确读写；
 
-序列化器（Serializer）和解序列化器(Deserializer)与类型（Type）是关联的，不同的数据类型可以定义不同的Serializer和Deserializer。
+序列化器(Serializer)和解序列化器(Deserializer)与类型(Type)是关联的，不同的数据类型可以定义不同的Serializer和Deserializer。
 
 Dolphin提供了通用接口用于用户自定义实现对其他类型文件的支持。
