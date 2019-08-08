@@ -34,7 +34,7 @@
 
 7.	将对应的数据通过Writer写出到对应的目的地，如：/home/username/orders.xlsx。
 
-### 1. 导入
+### 2. 导入
 
 导入流程如下：
 
