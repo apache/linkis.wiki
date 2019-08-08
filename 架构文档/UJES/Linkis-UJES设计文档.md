@@ -202,27 +202,13 @@ UJES作为一个框架，框架开发用户可以根据自己的需求进行接�
 
 ### 4.3 内部功能模块接口设计
 
-UJES内部功能模块之间的交互采用了自研的基于Feign的RPC方式。
+UJES内部功能模块之间的交互采用了自研的基于Feign的RPC方式，Linkis RPC架构介绍请[点击这里]()。
 
-RPC框架将服务调用方和服务提供方抽象成了Sender和Receiver，服务和服务之间采用Sender通过异步的send方法或者同步的ask方法进行调用。
+UJES的Entrance、EngineManager和Engine都是通过Linkis PRC进行通信。
 
-send和ask方法传参是希望Receiver进行处理的类实例。
-
-类实例json序列化之后，传到服务提供方，服务提供方的Receiver一般是单例实现，Receiver类有接收异步请求的receive方法和接收同步请求的receiveAndReply方法。
-
-Receiver在接收到请求之后，会通过scala的match case语法进行相应的操作。
-
-熟悉spark的用户可能比较熟悉这一个处理逻辑，这套API的设计方法也有借鉴Spark的RPC的实现。
-
-举个例子：
-
-- 微服务A需要调用微服务B的持久化功能，首先微服务A需要获取微服务B在服务注册中心的应用名，通过应用名可以通过RPC框架获取一个Sender，然后将想要持久化的类实例通过send或ask的方式发送到微服务B。
-
-- 微服务B接收到这个请求之后，通过实例的类信息推断出是一个持久化的请求，根据请求进行后续的操作。如果是同步的请求，操作完成之后需要返回一个消息给调用方。
+特别是Entrance和Engine之间的交互。Entrance通过Sender将用户请求发送给Engine的Receiver，Engine Receiver将发送端Entrance的Sender保存到内存，并提交执行用户请求，一旦有日志/进度/状态产生，立马通过缓存的Entrance Sender，将信息回传给Entrance。
 
 ![RPC框架](https://github.com/WeBankFinTech/Linkis/blob/master/docs/zh_CN/images/ch4/RPC框架.png)<br>
-
-图4.1 UJES RPC框架描述
 
 ## 5.部署架构
 
