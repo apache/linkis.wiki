@@ -12,7 +12,7 @@ Linkis面临将多种类型的数据存储到文件里面的需求，如：将Hi
 
 Linkis定义了一种存储多种数据类型的文件存储格式Dolphin文件。
 
-[Dolphin文件格式]()
+![Dolphin文件格式]()
 
 Dolphin的文件结构如上图所示：
 
@@ -42,7 +42,7 @@ Dolphin的文件结构如上图所示：
 
 Dolphin文件的读入和写入的具体流程如下图：
 
-[Dolphin文件读写流程图]()
+![Dolphin文件读写流程图]()
 
 ### 1. 数据写入Dolphin
 
