@@ -12,7 +12,7 @@
 
 * [如何安装Linkis某个服务]()
 
-* [如何启动Linkis某个服务]()
+* [如何启动Linkis某个服务](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%90%AF%E5%8A%A8Linkis%E6%9F%90%E4%B8%AA%E6%9C%8D%E5%8A%A1)
 
 ## 上层应用如何接入
 
@@ -36,7 +36,7 @@
 
 ## 架构文档
 
-* [总体架构设计介绍]()
+* [总体架构设计介绍](https://github.com/WeBankFinTech/Linkis/wiki/%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1%E4%BB%8B%E7%BB%8D)
 
 * [Linkis源码层级结构详解](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E6%BA%90%E7%A0%81%E5%B1%82%E7%BA%A7%E7%BB%93%E6%9E%84%E8%AF%A6%E8%A7%A3)
 
@@ -48,11 +48,15 @@
 
 ## 开发规范
 
+* [如何Debug Linkis](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95Debug-Linkis)
+
 * [开发规范说明](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E5%BC%80%E5%8F%91%E8%A7%84%E8%8C%83%E8%AF%B4%E6%98%8E)
 
-* 异常处理规范
+* 异常规范
 
-  - [异常处理规范说明](https://github.com/WeBankFinTech/Linkis/wiki/%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86%E8%A7%84%E8%8C%83)
+  - [异常处理规范](https://github.com/WeBankFinTech/Linkis/wiki/%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86%E8%A7%84%E8%8C%83)
+  
+  - [抛出异常规范](https://github.com/WeBankFinTech/Linkis/wiki/%E6%8A%9B%E5%87%BA%E5%BC%82%E5%B8%B8%E8%A7%84%E8%8C%83)
   
 * [接口规范](https://github.com/WeBankFinTech/Linkis/wiki/%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83)
 
