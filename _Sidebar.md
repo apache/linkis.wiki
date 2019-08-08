@@ -48,6 +48,8 @@
 
 * [RM架构设计文档](https://github.com/WeBankFinTech/Linkis/wiki/Linkis-RM%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3)
 
+* [Gateway的多WebSocket请求转发实现](https://github.com/WeBankFinTech/Linkis/wiki/Gateway%E7%9A%84%E5%A4%9AWebSocket%E8%AF%B7%E6%B1%82%E8%BD%AC%E5%8F%91%E5%AE%9E%E7%8E%B0)
+
 * Storage架构设计文档
 
 ## 开发规范
