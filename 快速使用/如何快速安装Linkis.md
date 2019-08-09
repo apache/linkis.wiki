@@ -8,7 +8,7 @@
 - JDK (1.8.0_141) : 必装
 - Hadoop(**社区版和CDH3.0以下版本都支持**) ：选装，如需使用hive\spark引擎功能则需要安装Hadoop，只使用Python无需安装 
 - Hive(1.2.1，**内部没有测过2.0和2.0以上版本，可能存在兼容性问题**) : 选装，hive引擎节点需要安装
-- Spark(**只支持2.2.0以下，正在适配Spark2.2以上的版本**) : 选装，Spark引擎节点需要安装
+- Spark(**支持2.0以上版本**) : 选装，Spark引擎节点需要安装
 - Python(2.x和3.x都支持)：选装，使用python引擎时需要安装
 
   **如果您在安装过程中，发现存在兼容性问题，请您微信联系我们，我们将立马对兼容性问题进行修复。**
@@ -49,6 +49,11 @@
           export SPARK_HOME=/appcom/Install/spark
           export SPARK_CONF_DIR=/appcom/config/spark-config/spark-submit
           
+4. **如果您想使用Pyspark，则还需在Spark EngineManager节点，安装画图模块**。命令如下：
+
+```bash
+    python -m pip install matplotlib
+```
 
 
 ### (3) SSH免密配置（分布式模式必须）
