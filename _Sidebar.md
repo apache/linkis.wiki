@@ -26,11 +26,11 @@
 
 ## 底层已支持的计算存储引擎
 
-* [如何快速实现新的底层引擎]()
+* [如何快速实现新的底层引擎](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E5%BC%95%E6%93%8E%E5%BC%80%E5%8F%91%E6%96%87%E6%A1%A3)
 
-* [Spark引擎介绍]()
+* [Spark引擎介绍](https://github.com/WeBankFinTech/Linkis/wiki/Spark%E5%BC%95%E6%93%8E)
 
-* [Hive引擎介绍]()
+* [Hive引擎介绍](https://github.com/WeBankFinTech/Linkis/wiki/Hive%E5%BC%95%E6%93%8E)
 
 * [Python引擎介绍]()
 

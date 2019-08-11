@@ -88,10 +88,11 @@ HiveEngineManager这个模块中有一个HiveQLProcessBuilder类，该类继承�
 ![HiveQLProcessBuilder](https://github.com/WeBankFinTech/Linkis/raw/master/docs/zh_CN/images/ch6/HiveQLProcessBuilder.png)<br>
 - 3.AbstractEngineResourceFactory接口实现
 ![HiveEngineResourceFactory](https://github.com/WeBankFinTech/Linkis/raw/master/docs/zh_CN/images/ch6/hive_engineResourceFactory_bean.png)<br>
-   在这个实例中，我们可以将用户每次请求引擎的时候，希望获取的CPU核数、内存大小、实例数
+   在这个实例中，我们可以将用户每次请求引擎的时候，希望获取的CPU核数、内存大小、实例数通知到ResourceManager
 - 4.resources 和 hooks bean的注入
 ![HiveBeans](https://github.com/WeBankFinTech/Linkis/raw/master/docs/zh_CN/images/ch6/hive_beans.png)<br>
 从上图中我们可以看到，通过注入一个Spring的配置Configuration，将resources和 hooks两个bean进行注入，UJES框架本身会提供@ConditionalMissingBean 注解注入默认的bean，开发者可以根据自身的需求进行注入自己的实体bean。这个类实例bean中，用户可以将EngineManager服务的总内存、总CPU核数、总共能起的实例数都注册到RM中
+
 **3.2HiveEngine 的接入**
 - 1.EngineExecutorFactory 接口实现
    HiveEngine模块中有一个HiveEngineExecutorFactory，在createExecutor方法最后，返回了HiveEngineExecutor。
