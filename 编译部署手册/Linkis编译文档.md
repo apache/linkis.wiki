@@ -23,7 +23,7 @@
          
 （2） 在terminal通过命令行跳转到对应的模块，比如
       
-         cd cd publicService
+         cd publicService
 
 （3） 执行该模块对应的pom.xml目录下执行编译命令：
          

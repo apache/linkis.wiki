@@ -8,7 +8,7 @@ cd linkis-publicservice
 ## 2. 执行启动
 
 ```bash
-sh sh start-publicservice.sh
+sh start-publicservice.sh
 ```
 ## 3. 启动成功检查
 1. 判断日志可以通过查看linkis.out
