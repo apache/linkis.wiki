@@ -68,6 +68,7 @@ Spark执行引擎现在支持三种类型的spark作业，sparksql, scala以及p
 ##### 3.spark版本的适配
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Linkis提供的0.5.0和0.6.0 release版本只支持spark2.1.0，从0.7.0开始，spark开始适配spark2.4+。当然，如果您集群中使用的spark版本如果和我们支持版本是不适配的话，可能需要您更改顶层pom.xml的spark.version 变量，然后重新编译打包。如果遇到启动运行的问题，可以加群向我们咨询。
+
 ![微信及QQ群](https://github.com/WeBankFinTech/Linkis/raw/master/docs/zh_CN/images/ch6/group.png)<br>
 
 #### 4.未来的目标
