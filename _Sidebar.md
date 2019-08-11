@@ -32,7 +32,7 @@
 
 * [Hive引擎介绍](https://github.com/WeBankFinTech/Linkis/wiki/Hive%E5%BC%95%E6%93%8E)
 
-* [Python引擎介绍]()
+* [Python引擎介绍](https://github.com/WeBankFinTech/Linkis/wiki/Python%E5%BC%95%E6%93%8E)
 
 ## 架构文档
 
