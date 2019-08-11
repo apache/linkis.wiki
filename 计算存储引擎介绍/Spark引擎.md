@@ -2,6 +2,7 @@
 ##### 1.Spark引擎的使用
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Linkis的Spark执行引擎为用户提供了向集群提交spark作业执行并反馈日志、进度、状态和结果集的服务。Spark执行引擎支持用户提交sparksql、pyspark以及scala三种类型的作业，默认采用yarn-client方式提交作业，并以引擎的形式为用户维系一个或多个spark的会话。
 用户下载Linkis的release包并解压安装之后，需要正确启动若干特定的服务才能用于执行spark作业。下面是具体步骤。
+
 **1.1 环境变量配置**
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Hive引擎依赖的环境变量:HADOOP_HOME、HADOOP_CONF_DIR、SPARK_HOME以及SPARK_CONF_DIR。
