@@ -27,6 +27,7 @@ Hive引擎的启动，需要依赖以下的Linkis微服务:
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;正常使用hive，还需要启动HiveEntrance 和 HiveEngineManager。HiveEntrance是hive作业的接受者，HiveEngineManager是HiveEngine的启动者。
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;启动之前，用户可以设置关于hive引擎的自定义参数。Linkis考虑到用户希望能够更自由地设置参数，提供了许多的配置参数。下表有一些常用的参数，当然还有更多的参数可以配置，用户可以查看我们的使用文档或自行阅读源代码得知。用户可以在linkis.properties中配置这些参数。
+
 |  参数名称 | 参考值 |  说明 |
 | ------------ | ------------ | ------------ |
 | wds.linkis.enginemanager.memory.max  | 40G|  用于指定hiveEM启动的所有引擎的客户端的总内存 |
