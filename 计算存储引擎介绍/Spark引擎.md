@@ -1,10 +1,10 @@
 #### Linkis Spark引擎介绍
 ##### 1.Spark引擎的使用
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Linkis的Spark执行引擎为用户提供了向集群提交spark作业执行并反馈日志、进度、状态和结果集的服务。Spark执行引擎支持用户提交sparksql、pyspark以及scala三种类型的作业，默认采用yarn-client方式提交作业，并以引擎的形式为用户维系一个或多个spark的会话。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Linkis的Spark执行引擎为用户提供了向集群提交spark作业执行并反馈日志、进度、状态和结果集的服务。Spark执行引擎支持用户提交sparksql、pyspark以及scala三种类型的作业，默认采用yarn-client方式提交作业，并以引擎的形式为用户维系一个或多个spark的会话。
 用户下载Linkis的release包并解压安装之后，需要正确启动若干特定的服务才能用于执行spark作业。下面是具体步骤。
 **1.1 环境变量配置**
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Hive引擎依赖的环境变量:HADOOP_HOME、HADOOP_CONF_DIR、SPARK_HOME以及SPARK_CONF_DIR。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Hive引擎依赖的环境变量:HADOOP_HOME、HADOOP_CONF_DIR、SPARK_HOME以及SPARK_CONF_DIR。
 在启动spark执行相关的微服务之前，请确保以上环境变量是已经设置的，如果没有设置的话，请在linkis-ujes-spark-enginemanager 的conf目录中的 linkis.properties配置文件中设置。如以下所示
 ```
   hadoop.config.dir=${真实的hadoop配置目录}
@@ -40,35 +40,35 @@ Spark引擎的启动，需要依赖以下的Linkis微服务:
 **1.5 spark启动参数配置**
 
 Scriptis页面为我们提供了可以设置启动参数的配置页面，其中可以设置Driver的内存大小，以及executor的个数以及内存和CPU核数等，这些参数都会被读取，用于启动一个spark引擎
-![Spark启动参数配置图](../images/计算存储引擎/spark/spark_conf.png)<br>
+![Spark启动参数配置图](https://github.com/WeBankFinTech/Linkis/raw/master/docs/zh_CN/images/ch6/spark_conf.png)<br>
 图1 管理台配置界面
 
 **1.6 运行实例**
 
 在web浏览器中，打开scriptis的地址，用户可以在左侧栏的工作空间新建sql、scala或者pythonspark脚本，在脚本编辑区域编写完脚本代码之后，点击运行，就可以将自己的代码提交到Linkis后台执行，提交之后，后台会通过websocket方式实时将日志、进度、状态等信息推送给用户。并在完成之后，将结果展示给用户。
 
-![Spark运行效果图1](../images/计算存储引擎/spark/spark_run1.png)<br>
+![Spark运行效果图1](https://github.com/WeBankFinTech/Linkis/raw/master/docs/zh_CN/images/ch6/spark_run1.png)<br>
 <center>图2 Spark运行效果图1</center>
 
-![Spark运行效果图2](../images/计算存储引擎/spark/spark_run2.png)<br>
+![Spark运行效果图2](https://github.com/WeBankFinTech/Linkis/raw/master/docs/zh_CN/images/ch6/spark_run2.png)<br>
 图3 Spark运行效果图2
 
-![Spark运行效果图3](../images/计算存储引擎/spark/spark_run3.png)<br>
+![Spark运行效果图3](https://github.com/WeBankFinTech/Linkis/raw/master/docs/zh_CN/images/ch6/spark_run3.png)<br>
 图4 Spark运行效果图3
 
 ##### 2.Spark引擎的实现方式
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Linkis-Spark执行引擎的实现，是参照Linkis开发文档实现了Entrance、EngineManager和Engine三个模块的必要接口。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Linkis-Spark执行引擎的实现，是参照Linkis开发文档实现了Entrance、EngineManager和Engine三个模块的必要接口。
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;在EngineManager模块，我们选择采用spark-submit这命令来进行启动java进程，所以Linkis采取了重写ProcessEngineBuilder的build方法，将用户配置的spark的启动参数与spark-submit命令进行整合,构成一个启动spark引擎的命令，然后执行该命令。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;在EngineManager模块，我们选择采用spark-submit这命令来进行启动java进程，所以Linkis采取了重写ProcessEngineBuilder的build方法，将用户配置的spark的启动参数与spark-submit命令进行整合,构成一个启动spark引擎的命令，然后执行该命令。
 在Engine模块，Linkis默认采用了yarn-client模式进行启动spark的会话。Spark的Driver进程会以Linkis引擎的形式存在并为启动的用户所拥有。
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;获取到SparkSession的实例之后，通过spark提供的API可以获取到Driver进程的SparkContext实例，通过SparkContext实例我们可以进行进度的计算获取，同时也可以将用户的任务取消。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;获取到SparkSession的实例之后，通过spark提供的API可以获取到Driver进程的SparkContext实例，通过SparkContext实例我们可以进行进度的计算获取，同时也可以将用户的任务取消。
 Spark执行引擎现在支持三种类型的spark作业，sparksql, scala以及pyspark。Engine模块中的代码中实现了三个SparkExecutor分别执行，sql使用SparkSession方式提交，scala使用Console方式提交，pyspark使用py4j的方式提交。
 ##### 3.spark版本的适配
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Linkis提供的0.5.0和0.6.0 release版本只支持spark2.1.0，从0.7.0开始，spark开始适配spark2.4+。当然，如果您集群中使用的spark版本如果和我们支持版本是不适配的话，可能需要您更改顶层pom.xml的spark.version 变量，然后重新编译打包。如果遇到启动运行的问题，可以加群向我们咨询。
-![微信及QQ群](../images/计算存储引擎/group.png)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Linkis提供的0.5.0和0.6.0 release版本只支持spark2.1.0，从0.7.0开始，spark开始适配spark2.4+。当然，如果您集群中使用的spark版本如果和我们支持版本是不适配的话，可能需要您更改顶层pom.xml的spark.version 变量，然后重新编译打包。如果遇到启动运行的问题，可以加群向我们咨询。
+![微信及QQ群](https://github.com/WeBankFinTech/Linkis/raw/master/docs/zh_CN/images/ch6/group.png)<br>
 
 #### 4.未来的目标
 - 1.部署方式更加简单，尝试使用容器化的方式。
