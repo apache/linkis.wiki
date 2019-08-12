@@ -1,4 +1,4 @@
-## 一、确定您的安装版本
+## 一、确定您的安装环境
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Linkis根据安装的难易程度，提供了以下三种安装环境的准备方式，其区别如下：
 
