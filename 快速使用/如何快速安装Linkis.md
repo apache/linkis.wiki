@@ -36,7 +36,7 @@
 
 ## 二、精简版Linkis环境准备
 
-### (1) 基础软件安装
+### a. 基础软件安装
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;请自行安装基础软件。
 
@@ -44,7 +44,7 @@
 - JDK (1.8.0_141以上)
 - Python(2.x和3.x都支持)：推荐anaconda的发行版本
  
-### (2) 创建用户
+### b. 创建用户
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;例如: **部署用户是hadoop账号**
 
@@ -68,7 +68,7 @@
     python -m pip install matplotlib
 ```       
 
-### (3) 安装包准备
+### c. 安装包准备
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;从Linkis已发布的release中（[点击这里进入下载页面](https://github.com/WeBankFinTech/Linkis/releases)），下载最新安装包。
 
@@ -115,7 +115,7 @@
 
 ## 三、简单版Linkis环境准备
 
-### (1) 基础软件安装
+### a. 基础软件安装
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;请自行安装基础软件。
 
@@ -125,7 +125,7 @@
 - Hive(1.2.1，**2.0和2.0以上版本，可能存在兼容性问题**)
 - Python(2.x和3.x都支持)：推荐anaconda的发行版本
 
-### (2) 创建用户
+### b. 创建用户
         
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;例如: **部署用户是hadoop账号**
    
@@ -164,7 +164,7 @@
     export HIVE_CONF_DIR=/appcom/config/hive-config
 ```
 
-### (3) SSH免密配置（分布式模式必须）
+### c. SSH免密配置（分布式模式必须）
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;如果您的Linkis都部署在同一台服务器上， 本步骤可以跳过。
 
@@ -172,7 +172,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[如何配置SSH免密登陆](https://www.jianshu.com/p/0922095f69f3)
 
-### (3) 安装包准备
+### d. 安装包准备
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;从Linkis已发布的release中（[点击这里进入下载页面](https://github.com/WeBankFinTech/Linkis/releases)），下载最新安装包。
 
@@ -225,7 +225,7 @@
  
 ## 四、标准版Linkis环境准备
 
-### (1) 基础软件安装
+### a. 基础软件安装
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;请自行安装基础软件。
 
@@ -236,7 +236,7 @@
 - Spark(**Linkis release0.7.0开始，支持Spark2.0以上所有版本**) 
 - Python(2.x和3.x都支持)：推荐anaconda的发行版本
 
-### (2) 创建用户
+### b. 创建用户
         
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;例如: **部署用户是hadoop账号**
    
@@ -286,7 +286,7 @@
     python -m pip install matplotlib
 ```
 
-### (3) SSH免密配置（分布式模式必须）
+### c. SSH免密配置（分布式模式必须）
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;如果您的Linkis都部署在同一台服务器上， 本步骤可以跳过。
 
@@ -294,7 +294,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[如何配置SSH免密登陆](https://www.jianshu.com/p/0922095f69f3)
 
-### (3) 安装包准备
+### d. 安装包准备
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;从Linkis已发布的release中（[点击这里进入下载页面](https://github.com/WeBankFinTech/Linkis/releases)），下载最新安装包。
 
