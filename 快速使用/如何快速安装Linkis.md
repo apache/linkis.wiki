@@ -51,13 +51,13 @@
 1. 在部署机器上创建部署用户，用于安装
 
 ```bash
-         sudo useradd hadoop  
+    sudo useradd hadoop  
 ```
         
 2. 因为Linkis的服务是以 sudo -u ${linux-user} 方式来切换引擎，从而执行作业，所以部署用户需要有 sudo 权限，而且是免密的。
 
 ```bash
-         vi /etc/sudoers
+    vi /etc/sudoers
 ```
 
          hadoop  ALL=(ALL)       NOPASSWD: NOPASSWD: ALL
@@ -76,7 +76,7 @@
    （1）修改基础配置  
 
 ```bash
-       vi /conf/config.sh   
+    vi /conf/config.sh   
 ```
         
 ```properties
@@ -91,7 +91,7 @@
    （2）修改数据库配置 
 
 ```bash   
-       vi ./conf/db.sh 
+    vi ./conf/db.sh 
 ```
             
 ```properties         
@@ -143,7 +143,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;修改安装用户的.bash_rc，命令如下：
 
 ```bash     
-           vim /home/hadoop/.bash_rc
+    vim /home/hadoop/.bash_rc
 ```
 
     下方为环境变量示例：
@@ -165,7 +165,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;如果您的Linkis部署在多台服务器上，那么您还需要为这些服务器配置ssh免密登陆。
 
-[如何配置SSH免密登陆](https://www.jianshu.com/p/0922095f69f3)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[如何配置SSH免密登陆](https://www.jianshu.com/p/0922095f69f3)
 
 ### (3) 安装包准备
 
@@ -180,7 +180,7 @@
    （1）修改基础配置  
 
 ```bash
-       vi /conf/config.sh   
+    vi /conf/config.sh   
 ```
         
 ```properties
@@ -248,7 +248,7 @@
 ```
 
 ```properties
-     hadoop  ALL=(ALL)       NOPASSWD: NOPASSWD: ALL
+    hadoop  ALL=(ALL)       NOPASSWD: NOPASSWD: ALL
 ```
 
 3. **在每台安装节点设置如下的全局环境变量，以便Linkis能正常使用Hadoop和Hive**
@@ -302,7 +302,7 @@
    （1）修改基础配置  
 
 ```bash
-       vi /conf/config.sh   
+    vi /conf/config.sh   
 ```
         
 ```properties
@@ -322,7 +322,7 @@
    （2）修改数据库配置 
 
 ```bash   
-       vi ./conf/db.sh 
+    vi ./conf/db.sh 
 ```
             
 ```properties    
@@ -349,13 +349,13 @@
 
 - install.sh脚本会询问您安装模式。
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;安装模式就是精简模式、简单模式或复杂模式，请根据您准备的环境情况，选择合适的安装模式。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;安装模式就是精简模式、简单模式或复杂模式，请根据您准备的环境情况，选择合适的安装模式。
 
 - install.sh脚本会询问您是否需要初始化数据库并导入元数据。
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;因为担心用户重复执行install.sh脚本，把数据库中的用户数据清空，所以在install.sh执行时，会询问用户是否需要初始化数据库并导入元数据。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;因为担心用户重复执行install.sh脚本，把数据库中的用户数据清空，所以在install.sh执行时，会询问用户是否需要初始化数据库并导入元数据。
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**第一次安装必须选是。**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**第一次安装**必须选是。
 
 ### 3. 是否安装成功：
 
