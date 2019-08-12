@@ -256,7 +256,7 @@
     hadoop  ALL=(ALL)       NOPASSWD: NOPASSWD: ALL
 ```
 
-3. **在每台安装节点设置如下的全局环境变量，以便Linkis能正常使用Hadoop和Hive**
+3. **在每台安装节点设置如下的全局环境变量，以便Linkis能正常使用Hadoop、Hive和Spark**
   
     修改安装用户的.bash_rc，命令如下：
 
@@ -278,6 +278,7 @@
     #Spark
     export SPARK_HOME=/appcom/Install/spark
     export SPARK_CONF_DIR=/appcom/config/spark-config/spark-submit
+    export PYSPARK_ALLOW_INSECURE_GATEWAY=1  # Pyspark必须加的参数
 ```
 
 4. **如果您的Pyspark想拥有画图功能，则还需在所有安装节点，安装画图模块**。命令如下：
