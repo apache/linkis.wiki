@@ -24,13 +24,13 @@
 
 ----
 
-3. **复杂版**
+3. **标准版**
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;依赖Python、Hadoop、Hive和Spark，分布式安装模式，包含Python引擎、Hive引擎和Spark引擎，需要用户的Linux环境先安装好了Hadoop、Hive和Spark。
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;复杂版允许用户提交Spark脚本（包含SparkSQL、Pyspark和Scala）、HiveQL和Python脚本。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;标准版允许用户提交Spark脚本（包含SparkSQL、Pyspark和Scala）、HiveQL和Python脚本。
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;点我进入[复杂版Linkis环境准备](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85Linkis#%E5%9B%9B%E5%A4%8D%E6%9D%82%E7%89%88linkis%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;点我进入[标准版Linkis环境准备](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85Linkis#%E5%9B%9B%E5%A4%8D%E6%9D%82%E7%89%88linkis%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87)
 
 ----
 
@@ -223,7 +223,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;环境准备完毕，点我进入 [五、安装和使用](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85Linkis#%E4%BA%94%E5%AE%89%E8%A3%85%E5%92%8C%E4%BD%BF%E7%94%A8)
  
  
-## 四、复杂版Linkis环境准备
+## 四、标准版Linkis环境准备
 
 ### (1) 基础软件安装
 
@@ -354,7 +354,7 @@
 
 - install.sh脚本会询问您安装模式。
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;安装模式就是精简模式、简单模式或复杂模式，请根据您准备的环境情况，选择合适的安装模式。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;安装模式就是精简模式、简单模式或标准模式，请根据您准备的环境情况，选择合适的安装模式。
 
 - install.sh脚本会询问您是否需要初始化数据库并导入元数据。
 
