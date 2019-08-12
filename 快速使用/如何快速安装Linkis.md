@@ -1,34 +1,34 @@
 ## 一、确定您的安装版本
 
-Linkis根据安装的难易程度，提供了以下三种安装方式，其区别如下：
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Linkis根据安装的难易程度，提供了以下三种安装方式，其区别如下：
 
 **精简版**：
 
-最少环境依赖，单节点安装模式，只包含Python引擎，只需要用户Linux环境支持Python即可。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;最少环境依赖，单节点安装模式，只包含Python引擎，只需要用户Linux环境支持Python即可。
 
-请注意：精简版只允许用户提交Python脚本。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;请注意：精简版只允许用户提交Python脚本。
 
-点我进入[精简版Linkis环境准备](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85Linkis#%E4%BA%8C%E7%B2%BE%E7%AE%80%E7%89%88linkis%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;点我进入[精简版Linkis环境准备](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85Linkis#%E4%BA%8C%E7%B2%BE%E7%AE%80%E7%89%88linkis%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87)
 
 ----
 
 **简单版**：
 
-依赖Python、Hadoop和Hive，分布式安装模式，包含Python引擎和Hive引擎，需要用户的Linux环境先安装好了Hadoop和Hive。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;依赖Python、Hadoop和Hive，分布式安装模式，包含Python引擎和Hive引擎，需要用户的Linux环境先安装好了Hadoop和Hive。
 
-简单版允许用户提交HiveQL和Python脚本。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;简单版允许用户提交HiveQL和Python脚本。
 
-点我进入[简单版Linkis环境准备](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85Linkis#%E4%B8%89%E7%AE%80%E5%8D%95%E7%89%88linkis%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;点我进入[简单版Linkis环境准备](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85Linkis#%E4%B8%89%E7%AE%80%E5%8D%95%E7%89%88linkis%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87)
 
 ----
 
 **复杂版**
 
-依赖Python、Hadoop、Hive和Spark，分布式安装模式，包含Python引擎、Hive引擎和Spark引擎，需要用户的Linux环境先安装好了Hadoop、Hive和Spark。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;依赖Python、Hadoop、Hive和Spark，分布式安装模式，包含Python引擎、Hive引擎和Spark引擎，需要用户的Linux环境先安装好了Hadoop、Hive和Spark。
 
-复杂版允许用户提交Spark脚本（包含SparkSQL、Pyspark和Scala）、HiveQL和Python脚本。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;复杂版允许用户提交Spark脚本（包含SparkSQL、Pyspark和Scala）、HiveQL和Python脚本。
 
-点我进入[复杂版Linkis环境准备](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85Linkis#%E5%9B%9B%E5%A4%8D%E6%9D%82%E7%89%88linkis%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;点我进入[复杂版Linkis环境准备](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85Linkis#%E5%9B%9B%E5%A4%8D%E6%9D%82%E7%89%88linkis%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87)
 
 ----
 
@@ -36,7 +36,7 @@ Linkis根据安装的难易程度，提供了以下三种安装方式，其区�
 
 ### (1) 基础软件安装
 
-请自行安装基础软件。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;请自行安装基础软件。
 
 - Mysql (5.5+)
 - JDK (1.8.0_141以上)
@@ -44,7 +44,7 @@ Linkis根据安装的难易程度，提供了以下三种安装方式，其区�
  
 ### (2) 创建用户
 
-   例如: **部署用户是hadoop账号**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;例如: **部署用户是hadoop账号**
 
 1. 在部署机器上创建部署用户，用于安装
 
@@ -63,9 +63,9 @@ Linkis根据安装的难易程度，提供了以下三种安装方式，其区�
           
 ### (3) 安装包准备
 
-   从Linkis已发布的release中（[点击这里进入下载页面](https://github.com/WeBankFinTech/Linkis/releases)），下载最新安装包。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;从Linkis已发布的release中（[点击这里进入下载页面](https://github.com/WeBankFinTech/Linkis/releases)），下载最新安装包。
 
-   先解压安装包到安装目录，并对解压后的文件进行配置修改。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;先解压安装包到安装目录，并对解压后的文件进行配置修改。
 
 ```bash   
     tar -xvf  wedatasphere-linkis-0.6.0-dist.tar.gz
@@ -103,14 +103,14 @@ Linkis根据安装的难易程度，提供了以下三种安装方式，其区�
     MYSQL_PASSWORD=
  ```
  
- 进入[五、安装和使用](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85Linkis#%E4%BA%94%E5%AE%89%E8%A3%85%E5%92%8C%E4%BD%BF%E7%94%A8)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;环境准备完毕，点我进入 [五、安装和使用](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85Linkis#%E4%BA%94%E5%AE%89%E8%A3%85%E5%92%8C%E4%BD%BF%E7%94%A8)
    
 
 ## 三、简单版Linkis环境准备
 
 ### (1) 基础软件安装
 
-请自行安装基础软件。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;请自行安装基础软件。
 
 - Mysql (5.5+)
 - JDK (1.8.0_141以上)
@@ -120,7 +120,7 @@ Linkis根据安装的难易程度，提供了以下三种安装方式，其区�
 
 ### (2) 创建用户
         
-   例如: **部署用户是hadoop账号**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;例如: **部署用户是hadoop账号**
    
 1. 在所有需要部署的机器上创建部署用户，用于安装
 
@@ -138,7 +138,7 @@ Linkis根据安装的难易程度，提供了以下三种安装方式，其区�
          
 3. **在每台安装节点设置如下的全局环境变量，以便Linkis能正常使用Hadoop和Hive**
   
-    修改安装用户的.bash_rc，命令如下：
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;修改安装用户的.bash_rc，命令如下：
 
 ```bash     
            vim /home/hadoop/.bash_rc
@@ -159,17 +159,17 @@ Linkis根据安装的难易程度，提供了以下三种安装方式，其区�
 
 ### (3) SSH免密配置（分布式模式必须）
 
-如果您的Linkis都部署在同一台服务器上， 本步骤可以跳过。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;如果您的Linkis都部署在同一台服务器上， 本步骤可以跳过。
 
-如果您的Linkis部署在多台服务器上，那么您还需要为这些服务器配置ssh免密登陆。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;如果您的Linkis部署在多台服务器上，那么您还需要为这些服务器配置ssh免密登陆。
 
 [如何配置SSH免密登陆](https://www.jianshu.com/p/0922095f69f3)
 
 ### (3) 安装包准备
 
-   从Linkis已发布的release中（[点击这里进入下载页面](https://github.com/WeBankFinTech/Linkis/releases)），下载最新安装包。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;从Linkis已发布的release中（[点击这里进入下载页面](https://github.com/WeBankFinTech/Linkis/releases)），下载最新安装包。
 
-   先解压安装包到安装目录，并对解压后的文件进行配置修改。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;先解压安装包到安装目录，并对解压后的文件进行配置修改。
 
 ```bash   
     tar -xvf  wedatasphere-linkis-0.6.0-dist.tar.gz
@@ -213,14 +213,14 @@ Linkis根据安装的难易程度，提供了以下三种安装方式，其区�
     MYSQL_PASSWORD=
  ```
  
- 进入[五、安装和使用](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85Linkis#%E4%BA%94%E5%AE%89%E8%A3%85%E5%92%8C%E4%BD%BF%E7%94%A8)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;环境准备完毕，点我进入 [五、安装和使用](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85Linkis#%E4%BA%94%E5%AE%89%E8%A3%85%E5%92%8C%E4%BD%BF%E7%94%A8)
  
  
 ## 四、复杂版Linkis环境准备
 
 ### (1) 基础软件安装
 
-请自行安装基础软件。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;请自行安装基础软件。
 
 - Mysql (5.5+)
 - JDK (1.8.0_141以上)
@@ -231,7 +231,7 @@ Linkis根据安装的难易程度，提供了以下三种安装方式，其区�
 
 ### (2) 创建用户
         
-   例如: **部署用户是hadoop账号**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;例如: **部署用户是hadoop账号**
    
 1. 在所有需要部署的机器上创建部署用户，用于安装
 
@@ -281,17 +281,17 @@ Linkis根据安装的难易程度，提供了以下三种安装方式，其区�
 
 ### (3) SSH免密配置（分布式模式必须）
 
-如果您的Linkis都部署在同一台服务器上， 本步骤可以跳过。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;如果您的Linkis都部署在同一台服务器上， 本步骤可以跳过。
 
-如果您的Linkis部署在多台服务器上，那么您还需要为这些服务器配置ssh免密登陆。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;如果您的Linkis部署在多台服务器上，那么您还需要为这些服务器配置ssh免密登陆。
 
-[如何配置SSH免密登陆](https://www.jianshu.com/p/0922095f69f3)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[如何配置SSH免密登陆](https://www.jianshu.com/p/0922095f69f3)
 
 ### (3) 安装包准备
 
-   从Linkis已发布的release中（[点击这里进入下载页面](https://github.com/WeBankFinTech/Linkis/releases)），下载最新安装包。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;从Linkis已发布的release中（[点击这里进入下载页面](https://github.com/WeBankFinTech/Linkis/releases)），下载最新安装包。
 
-   先解压安装包到安装目录，并对解压后的文件进行配置修改。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;先解压安装包到安装目录，并对解压后的文件进行配置修改。
 
 ```bash   
     tar -xvf  wedatasphere-linkis-0.6.0-dist.tar.gz
@@ -345,28 +345,28 @@ Linkis根据安装的难易程度，提供了以下三种安装方式，其区�
 
 ### 2. 安装步骤
 
-1) install.sh脚本会询问您安装模式。
+- install.sh脚本会询问您安装模式。
 
-安装模式就是精简模式、简单模式或复杂模式，请根据您准备的环境情况，选择合适的安装模式
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;安装模式就是精简模式、简单模式或复杂模式，请根据您准备的环境情况，选择合适的安装模式。
 
-2) install.sh脚本会询问您是否需要初始化数据库并导入元数据。
+- install.sh脚本会询问您是否需要初始化数据库并导入元数据。
 
-因为担心用户重复执行install.sh脚本，把数据库中的用户数据清空，所以在install.sh执行时，会询问用户是否需要初始化数据库并导入元数据。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;因为担心用户重复执行install.sh脚本，把数据库中的用户数据清空，所以在install.sh执行时，会询问用户是否需要初始化数据库并导入元数据。
 
-**第一次安装必须选是。**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**第一次安装必须选是。**
 
 ### 3. 是否安装成功：
 
-通过查看控制台打印的日志信息查看是否安装成功。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;通过查看控制台打印的日志信息查看是否安装成功。
 
-如果有错误信息，可以查看具体报错原因。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;如果有错误信息，可以查看具体报错原因。
 
-您也可以通过查看我们的[常见问题](https://github.com/WeBankFinTech/Linkis/wiki/FAQ)，获取问题的解答。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;您也可以通过查看我们的[常见问题](https://github.com/WeBankFinTech/Linkis/wiki/FAQ)，获取问题的解答。
 
 ### 4. 快速启动Linkis
 
-请参考[快速启动Linkis](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E5%90%AF%E5%8A%A8Linkis)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;请参考[快速启动Linkis](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E5%90%AF%E5%8A%A8Linkis)
 
 ### 5. 快速使用Linkis
 
-请参考[快速使用Linkis](https://github.com/WeBankFinTech/Linkis/wiki/%E5%BF%AB%E9%80%9F%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;请参考[快速使用Linkis](https://github.com/WeBankFinTech/Linkis/wiki/%E5%BF%AB%E9%80%9F%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
