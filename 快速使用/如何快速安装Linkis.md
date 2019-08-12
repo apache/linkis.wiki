@@ -2,7 +2,9 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Linkis根据安装的难易程度，提供了以下三种安装方式，其区别如下：
 
-**精简版**：
+----
+
+1. **精简版**：
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;最少环境依赖，单节点安装模式，只包含Python引擎，只需要用户Linux环境支持Python即可。
 
@@ -12,7 +14,7 @@
 
 ----
 
-**简单版**：
+2. **简单版**：
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;依赖Python、Hadoop和Hive，分布式安装模式，包含Python引擎和Hive引擎，需要用户的Linux环境先安装好了Hadoop和Hive。
 
@@ -22,7 +24,7 @@
 
 ----
 
-**复杂版**
+3. **复杂版**
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;依赖Python、Hadoop、Hive和Spark，分布式安装模式，包含Python引擎、Hive引擎和Spark引擎，需要用户的Linux环境先安装好了Hadoop、Hive和Spark。
 
