@@ -61,8 +61,13 @@
 ```
 
          hadoop  ALL=(ALL)       NOPASSWD: NOPASSWD: ALL
-         
-          
+
+3. **如果您的Python想拥有画图功能，则还需在安装节点，安装画图模块**。命令如下：
+
+```bash
+    python -m pip install matplotlib
+```       
+
 ### (3) 安装包准备
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;从Linkis已发布的release中（[点击这里进入下载页面](https://github.com/WeBankFinTech/Linkis/releases)），下载最新安装包。
@@ -70,13 +75,13 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;先解压安装包到安装目录，并对解压后的文件进行配置修改。
 
 ```bash   
-    tar -xvf  wedatasphere-linkis-0.6.0-dist.tar.gz
+    tar -xvf  wedatasphere-linkis-x.x.x-dist.tar.gz
 ```
       
    （1）修改基础配置  
 
 ```bash
-    vi /conf/config.sh   
+    vi conf/config.sh   
 ```
         
 ```properties
@@ -91,7 +96,7 @@
    （2）修改数据库配置 
 
 ```bash   
-    vi ./conf/db.sh 
+    vi conf/db.sh 
 ```
             
 ```properties         
@@ -174,7 +179,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;先解压安装包到安装目录，并对解压后的文件进行配置修改。
 
 ```bash   
-    tar -xvf  wedatasphere-linkis-0.6.0-dist.tar.gz
+    tar -xvf  wedatasphere-linkis-x.x.x-dist.tar.gz
 ```
       
    （1）修改基础配置  
@@ -200,7 +205,7 @@
    （2）修改数据库配置 
 
 ```bash   
-       vi ./conf/db.sh 
+       vi conf/db.sh 
 ```
             
 ```properties    
@@ -275,7 +280,7 @@
     export SPARK_CONF_DIR=/appcom/config/spark-config/spark-submit
 ```
 
-4. **如果您想使用Pyspark，则还需在安装节点，安装画图模块**。命令如下：
+4. **如果您的Pyspark想拥有画图功能，则还需在所有安装节点，安装画图模块**。命令如下：
 
 ```bash
     python -m pip install matplotlib
@@ -296,13 +301,13 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;先解压安装包到安装目录，并对解压后的文件进行配置修改。
 
 ```bash   
-    tar -xvf  wedatasphere-linkis-0.6.0-dist.tar.gz
+    tar -xvf  wedatasphere-linkis-x.x.0-dist.tar.gz
 ```
       
    （1）修改基础配置  
 
 ```bash
-    vi /conf/config.sh   
+    vi conf/config.sh   
 ```
         
 ```properties
@@ -318,11 +323,11 @@
     HIVE_META_PASSWORD=    # HiveMeta元数据库的密码
 
 ```
-        
+
    （2）修改数据库配置 
 
 ```bash   
-    vi ./conf/db.sh 
+    vi conf/db.sh 
 ```
             
 ```properties    
@@ -342,7 +347,7 @@
 ### 1. 执行安装脚本：
 
 ```bash
-    sh ./bin/install.sh
+    sh bin/install.sh
 ```
 
 ### 2. 安装步骤
