@@ -22,12 +22,18 @@
 
 #### 2.1.2 需要实现的接口
 
-- Entrance没有必须要实例化的接口，以下接口可以根据需要进行实现。
+ Entrance没有必须要实例化的接口，以下接口可以根据需要进行实现：
+ 
 - EntranceParser。用于将前端传递过来的一个请求，一般是Json体，转换成一个可被持久化的Task。该类已提供了AbstractEntranceParser，用户只需实现parseToTask方法即可，系统默认提供了CommonEntranceParser实现。
+ 
  ![CommonEntranceParser](https://github.com/WeBankFinTech/Linkis/raw/master/docs/zh_CN/images/ch6/CommonEntranceParser.png)<br>
+
 - EngineRequester。用于获得一个RequestEngine类，该类用于向EngineManager微服务请求一个新的Engine。Linkis已经有一个实现类。
+ 
  ![EngineRequesterImpl](https://github.com/WeBankFinTech/Linkis/raw/master/docs/zh_CN/images/ch6/EngineRequesterImpl.png)<br>
+
 - Scheduler。用于实现调度，默认已实现了多用户并发、单个用户内FIFO执行的调度模式。
+ 
  ![FIFOScheduler](https://github.com/WeBankFinTech/Linkis/raw/master/docs/zh_CN/images/ch6/FIFOScheduler.png)<br>
 
 ### 2.2 EngineManager的接入
@@ -44,7 +50,7 @@
 
 #### 2.2.2 需要实现的接口
 
-- EngineManager需要对以下接口根据需要进行实现:
+ EngineManager需要对以下接口根据需要进行实现:
 
 - EngineCreator，已存在AbstractEngineCreator，需实现createProcessEngineBuilder方法，用于创建一个EngineBuilder。
 
