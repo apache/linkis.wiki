@@ -56,3 +56,11 @@ Failed to execute goal xxx on project linkis-resourcemanager-server: Assembly is
      </repository>
 </repositories>
 ```
+
+----
+
+## 更多
+
+**如果您在安装使用过程中，发现存在常见问题尚未收录的问题，欢迎给我们提issue，我们会快速响应。当然，也欢迎您通过微信和QQ联系我们。**
+
+![微信及QQ群](https://github.com/WeBankFinTech/Linkis/raw/master/docs/zh_CN/images/ch6/group.png)
