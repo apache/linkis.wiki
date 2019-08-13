@@ -54,9 +54,9 @@
 
 - EngineCreator，已存在AbstractEngineCreator，需实现createProcessEngineBuilder方法，用于创建一个EngineBuilder。
 
- 在这里，ProcessEngineBuilder已默认提供了一个JavaProcessEngineBuilder类，这个类是一个abstract类，已默认将必要的classpath、JavaOpts、GC文件路径、日志文件路径，以及测试模式下DEBUG端口的开启已做好了。
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;在这里，ProcessEngineBuilder已默认提供了一个JavaProcessEngineBuilder类，这个类是一个abstract类，已默认将必要的classpath、JavaOpts、GC文件路径、日志文件路径，以及测试模式下DEBUG端口的开启已做好了。
 
- 现JavaProcessEngineBuilder，只需要加入额外的classpath和JavaOpts即可。
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;现JavaProcessEngineBuilder，只需要加入额外的classpath和JavaOpts即可。
 
  ![AbstractEngineCreator](https://github.com/WeBankFinTech/Linkis/raw/master/docs/zh_CN/images/ch6/AbstractEngineCreator.png)<br>
 
@@ -68,7 +68,7 @@
  
  ![hooks](https://github.com/WeBankFinTech/Linkis/raw/master/docs/zh_CN/images/ch6/hooks.png)<br>
  
- 具体实例可以参看Hive EngineManager的实现。
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;具体实例可以参看Hive EngineManager的实现。
 
 - resources，这是一个spring实体bean，主要用于像RM注册资源，resources是ModuleInfo的实例，需要用户提供一个，以供依赖注入。
  
@@ -117,11 +117,11 @@
 
 ## 3.参考实例
 
-本节将通过介绍hive引擎的编写提供一个参考实例。  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;本节将通过介绍hive引擎的编写提供一个参考实例。  
 
 ### 3.1 HiveEntrance的接入
 
-根据第二节中的描述，Entrance没有必须要实现的接口，linkis-0.5.0中的代码，hive的entrance也只有两个类，只是用来错误码扩展的。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;根据第二节中的描述，Entrance没有必须要实现的接口，linkis-0.5.0中的代码，hive的entrance也只有两个类，只是用来错误码扩展的。
 
 ### 3.2.HiveEngineManager的接入
 
@@ -129,11 +129,11 @@
 
 ![HiveEngineCreator](https://github.com/WeBankFinTech/Linkis/raw/master/docs/zh_CN/images/ch6/HiveEngineCreator.png)<br>
 
-从上图中我们可以看到HiveEM模块中有一个HiveEngineCreator类，继承了AbstractEngineCreator类，同时实现了 createProcessEngineBuilder的方法，返回了一个HiveQLProcessBuilder。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;从上图中我们可以看到HiveEM模块中有一个HiveEngineCreator类，继承了AbstractEngineCreator类，同时实现了 createProcessEngineBuilder的方法，返回了一个HiveQLProcessBuilder。
 
 - 2.HiveQLProcessBuilder实现
 
-HiveEngineManager这个模块中有一个HiveQLProcessBuilder类，该类继承自JavaProcessEngineBuilder，该类实现了若干必须的接口，同时也覆写了build 方法，其实父类的build的方法已经足够完善，HiveQLProcessBuilder覆写 build 方法是为了将用户传入的参数进行获取，然后加入到启动命令当中。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;HiveEngineManager这个模块中有一个HiveQLProcessBuilder类，该类继承自JavaProcessEngineBuilder，该类实现了若干必须的接口，同时也覆写了build 方法，其实父类的build的方法已经足够完善，HiveQLProcessBuilder覆写 build 方法是为了将用户传入的参数进行获取，然后加入到启动命令当中。
 
 ![HiveQLProcessBuilder](https://github.com/WeBankFinTech/Linkis/raw/master/docs/zh_CN/images/ch6/HiveQLProcessBuilder.png)<br>
 
@@ -141,34 +141,34 @@ HiveEngineManager这个模块中有一个HiveQLProcessBuilder类，该类继承�
 
 ![HiveEngineResourceFactory](https://github.com/WeBankFinTech/Linkis/raw/master/docs/zh_CN/images/ch6/hive_engineResourceFactory_bean.png)<br>
    
-   在这个实例中，我们可以将用户每次请求引擎的时候，希望获取的CPU核数、内存大小、实例数通知到ResourceManager
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;在这个实例中，我们可以将用户每次请求引擎的时候，希望获取的CPU核数、内存大小、实例数通知到ResourceManager
 
 - 4.resources 和 hooks bean的注入
 
 ![HiveBeans](https://github.com/WeBankFinTech/Linkis/raw/master/docs/zh_CN/images/ch6/hive_beans.png)<br>
 
-从上图中我们可以看到，通过注入一个Spring的配置Configuration，将resources和 hooks两个bean进行注入，UJES框架本身会提供@ConditionalMissingBean 注解注入默认的bean，开发者可以根据自身的需求进行注入自己的实体bean。这个类实例bean中，用户可以将EngineManager服务的总内存、总CPU核数、总共能起的实例数都注册到RM中
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;从上图中我们可以看到，通过注入一个Spring的配置Configuration，将resources和 hooks两个bean进行注入，UJES框架本身会提供@ConditionalMissingBean 注解注入默认的bean，开发者可以根据自身的需求进行注入自己的实体bean。这个类实例bean中，用户可以将EngineManager服务的总内存、总CPU核数、总共能起的实例数都注册到RM中
 
-### 3.2 HiveEngine 的接入
+### 3.3 HiveEngine 的接入
 
 - 1.EngineExecutorFactory 接口实现
    
-   HiveEngine模块中有一个HiveEngineExecutorFactory，在createExecutor方法最后，返回了HiveEngineExecutor。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;HiveEngine模块中有一个HiveEngineExecutorFactory，在createExecutor方法最后，返回了HiveEngineExecutor。
 
 ![HiveEngineExecutorFactory](https://github.com/WeBankFinTech/Linkis/raw/master/docs/zh_CN/images/ch6/HiveEngineExecutorFactory.png)<br>
 
 - 2.EngineExecutor接口实现
 
-   其中executeLine 是必须要实现的一个接口，该接口是传入经过CodeParser进行分隔后一行脚本，返回ExecuteResponse(成功或失败)。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;其中executeLine 是必须要实现的一个接口，该接口是传入经过CodeParser进行分隔后一行脚本，返回ExecuteResponse(成功或失败)。
 
 ![HiveEngineExecutor](https://github.com/WeBankFinTech/Linkis/raw/master/docs/zh_CN/images/ch6/HiveEngineExecutor.png)<br>
 
-另外,executeCompletely也是需要实现的，这个是在executeLine返回IncompleteReponse 进行调用。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;另外,executeCompletely也是需要实现的，这个是在executeLine返回IncompleteReponse 进行调用。
 
-Engine在执行作业的时候，还有一些常用方法，如 close kill pause progress等方法可以根据自己的需求进行实现。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Engine在执行作业的时候，还有一些常用方法，如 close kill pause progress等方法可以根据自己的需求进行实现。
 
 ## 4.常见问题
 
- 欢迎大家加群提问。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;欢迎大家加群提问。
  
 ![微信及QQ群](https://github.com/WeBankFinTech/Linkis/raw/master/docs/zh_CN/images/ch6/group.png)<br>
