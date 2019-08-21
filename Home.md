@@ -1,4 +1,4 @@
-# Welcome to the Linkis!
+# Welcome to Linkis!
 
 Linkis helps easily connect to various back-end computation/storage engines(Spark, Python, HBase ...), exposes various interfaces(REST, WebSocket, Java ...), with multi-tenancy, high performance, and resource control.
 
