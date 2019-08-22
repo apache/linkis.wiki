@@ -189,3 +189,21 @@ Linkis在前后端进行交互的时候，定义了一套自己的接口规范�
   }
 }
 ```
+
+### 6)系统用户代理设置
+
+- gateway代理设置
+
+  在gateway安装目录conf中修改proxy.properties文件，添加内容：
+  token=user1,user2
+  说明：token为给到系统用户的秘钥，右边为系统用户可以代理的其它用户，如token=*，则不限制用户。
+
+- http请求代理设置
+
+  在请求的Headers参数中添加两个参数设置
+  
+   ```
+    Proxy-User = 代理用户xxx
+    Validation-Code = gateway配置的系统token
+
+   ```
