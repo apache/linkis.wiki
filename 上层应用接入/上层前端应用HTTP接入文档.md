@@ -202,8 +202,8 @@ Linkis在前后端进行交互的时候，定义了一套自己的接口规范�
 
   在请求的Headers参数中添加两个参数设置
   
-   ```
+ ```
     Proxy-User = 代理用户xxx
     Validation-Code = gateway配置的系统token
 
-   ```
+ ```
