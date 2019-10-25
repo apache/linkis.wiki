@@ -29,7 +29,7 @@ val HIVE_CONF_DIR = CommonVars[String]("hive.config.dir", CommonVars[String]("HI
 
 &nbsp;&nbsp;&nbsp;&nbsp;一般是因为ResourceManager的YarnUtils报出来的，该类实例化时需要依赖yarn-site.xml配置文件，需要配置hadoop.config.dir
 
-&nbsp;&nbsp;&nbsp;&nbsp;另外是因为现有的linkis只支持FairScheduler的模式，其他yarn的调度模式暂时不支持，可以修改YanrUtils类
+&nbsp;&nbsp;&nbsp;&nbsp;另外是因为现有的linkis只支持FairScheduler的模式，其他yarn的调度模式暂时不支持，可以修改YarnUtils类
 
 * 5.Scriptis的右侧刷不出来数据库，报异常
 
