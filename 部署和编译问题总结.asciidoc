@@ -1,7 +1,9 @@
 * 1. 登录Scriptis时报根目录不存在，存在工作空间和HDFS两个跟目录：
 
-&nbsp;&nbsp;&nbsp;&nbsp;第一先确认linkis-publicservice的conf目录下linkis.properties参数：wds.linkis.workspace.filesystem.localuserrootpath=file:///tmp/linkis/  是不是file://开头。
+&nbsp;&nbsp;&nbsp;&nbsp;第一先确认linkis-publicservice的conf目录下linkis.properties参数：wds.linkis.workspace.filesystem.localuserrootpath=file:///tmp/linkis/  是不是file://开头。 
+
 &nbsp;&nbsp;&nbsp;&nbsp;确认：wds.linkis.workspace.filesystem.hdfsuserrootpath.prefix=hdfs:///tmp/linkis/ 是不是hdfs://开头
+
 &nbsp;&nbsp;&nbsp;&nbsp;再确认/tmp/linkis目录下是不是有用户目录比如：/tmp/linkis/hadoop
 
 * 2. 怎么调整任务使用的yarn队列：
@@ -11,6 +13,7 @@
 * 3. 服务报没有读取到HADOOP_CONF_DIR是因为java应用没有读取到该环境变量
 
 &nbsp;&nbsp;&nbsp;&nbsp;可以通过配置对应服务的conf目录下的linkis.properties和linkis-engine.properties(EM才有)   hadoop.config.dir参数
+
 &nbsp;&nbsp;&nbsp;&nbsp;另外正常如果环境变量有配置，应该是可以在Java应用里面读取到环境变量的，可以在~/.bashrc进行配置
 其他的环境变量对应的参数：
 ```
@@ -25,6 +28,7 @@ val HIVE_CONF_DIR = CommonVars[String]("hive.config.dir", CommonVars[String]("HI
 * 4. 查询时报资源不足，异常中有ResourceManager的信息，需要查看linkis-ResourceManager的日志：
 
 &nbsp;&nbsp;&nbsp;&nbsp;一般是因为ResourceManager的YarnUtils报出来的，该类实例化时需要依赖yarn-site.xml配置文件，需要配置hadoop.config.dir
+
 &nbsp;&nbsp;&nbsp;&nbsp;另外是因为现有的linkis只支持FairScheduler的模式，其他yarn的调度模式暂时不支持，可以修改YanrUtils类
 
 * 5.Scriptis的右侧刷不出来数据库，报异常
@@ -41,6 +45,7 @@ hive.meta.password=
 
 &nbsp;&nbsp;&nbsp;&nbsp;这是因为右侧的数据库我们是限制了权限的，而这个依赖hive开启授权访问：
 hive.security.authorization.enabled=true; 
+
 &nbsp;&nbsp;&nbsp;&nbsp;如果不想开启可以修改：com/webank/wedatasphere/linkis/metadata/hive/dao/impl/HiveMetaDao.xml的sql去掉权限控制部分
 
 * 7. 在页面上查询hive后，查询出来的数据有问题，只有一个default库
