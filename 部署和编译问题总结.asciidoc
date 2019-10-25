@@ -65,3 +65,6 @@ hive.security.authorization.enabled=true;
 * 10. 启动时卡住,执行./start-all.sh
 
 可以通过按回车执行下去，这个问题会在0.9.1进行修复
+
+* 11. 执行查询的时候启动engine报错：java.io.IOException: Cannot run program "/tmp/rootScript.sh": error=2, No such file or directory
+文件其实存在且有权限执行，这是因为没有安装expect导致的，可以通过```sudo yum -y install expect```
