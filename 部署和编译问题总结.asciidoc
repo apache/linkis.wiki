@@ -1,13 +1,12 @@
-1.登录Scriptis时报根目录不存在，存在两个跟目录工作空间和HDFS：
+* 1. 登录Scriptis时报根目录不存在，存在两个跟目录工作空间和HDFS：
 &nbsp;&nbsp;&nbsp;&nbsp;第一先确认linkis-publicservice的conf目录下linkis.properties参数：wds.linkis.workspace.filesystem.localuserrootpath=file:///tmp/linkis/  是不是file://开头。
 &nbsp;&nbsp;&nbsp;&nbsp;确认：wds.linkis.workspace.filesystem.hdfsuserrootpath.prefix=hdfs:///tmp/linkis/ 是不是hdfs://开头
 &nbsp;&nbsp;&nbsp;&nbsp;再确认/tmp/linkis目录下是不是有用户目录比如：/tmp/linkis/hadoop
 
-2.怎么调整任务使用的yarn队列：
+* 2. 怎么调整任务使用的yarn队列：
 &nbsp;&nbsp;&nbsp;&nbsp;在前端--管理台--设置--队列
 
-
-3.服务报没有读取到HADOOP_CONF_DIR是因为java应用没有读取到该环境变量
+* 3. 服务报没有读取到HADOOP_CONF_DIR是因为java应用没有读取到该环境变量
 &nbsp;&nbsp;&nbsp;&nbsp;可以通过配置对应服务的conf目录下的linkis.properties和linkis-engine.properties(EM才有)   hadoop.config.dir参数
 &nbsp;&nbsp;&nbsp;&nbsp;另外正常如果环境变量有配置，应该是可以在Java应用里面读取到环境变量的，可以在~/.bashrc进行配置
 其他的环境变量对应的参数：
@@ -19,11 +18,11 @@ val HBASE_CONF_DIR = CommonVars[String]("hbase.config.dir", CommonVars[String]("
 val SPARK_CONF_DIR = CommonVars[String]("spark.config.dir", CommonVars[String]("SPARK_CONF_DIR", "/appcom/config/spark-config").getValue)
 val HIVE_CONF_DIR = CommonVars[String]("hive.config.dir", CommonVars[String]("HIVE_CONF_DIR", "/appcom/config/hive-config").getValue)
 ```
-4.查询时报资源不足，异常中有ResourceManager的信息，需要观看linkis-ResourceManager的日志：
+* 4. 查询时报资源不足，异常中有ResourceManager的信息，需要观看linkis-ResourceManager的日志：
 &nbsp;&nbsp;&nbsp;&nbsp;一般是因为ResourceManager的YarnUtils报出来的，该类实例化时需要依赖yarn-site.xml配置文件，需要配置hadoop.config.dir
 &nbsp;&nbsp;&nbsp;&nbsp;另外是因为现有的linkis只支持FairScheduler的模式，其他yarn的调度模式暂时不支持，可以修改YanrUtils类
 
-5.Scriptis的右侧刷不出来数据库，报异常
+* 5.Scriptis的右侧刷不出来数据库，报异常
 &nbsp;&nbsp;&nbsp;&nbsp;linkis-metatdata报没有读取到HIVE_CONF_DIR的错误:
 配置linkis-metadata的参数：对应为元数据库的JDBC连接串
 ```
@@ -32,21 +31,21 @@ hive.meta.user=
 hive.meta.password=
 ``` 
 
-6.Scriptis的右侧刷不出来数据库，一直在刷新中：
+* 6. Scriptis的右侧刷不出来数据库，一直在刷新中：
 &nbsp;&nbsp;&nbsp;&nbsp;这是因为右侧的数据库我们是限制了权限的，而这个依赖hive开启授权访问：
 hive.security.authorization.enabled=true; 
 &nbsp;&nbsp;&nbsp;&nbsp;如果不想开启可以修改：com/webank/wedatasphere/linkis/metadata/hive/dao/impl/HiveMetaDao.xml的sql去掉权限控制部分
 
-7.在页面上查询hive后，查询出来的数据有问题，只有一个default库
+* 7. 在页面上查询hive后，查询出来的数据有问题，只有一个default库
 &nbsp;&nbsp;&nbsp;&nbsp;这是因为linkis-ujes-hive-enginemanager没有读取到hive的环境变量：HIVE_CONF_DIR
 可以配置linkis-engine.properties 的hive.config.dir指向hive的配置文件目录
 
-8.Hive查询的时候报：找不到zk相关的类比如：org.apache.curator
+* 8. Hive查询的时候报：找不到zk相关的类比如：org.apache.curator
 &nbsp;&nbsp;&nbsp;&nbsp;这是因为开启了hive事务，可以在linkis的机器上面修改hive-site.xml关掉事务配置
 参考hive事务：https://www.jianshu.com/p/aa0f0fdd234c
 
-9.修改Hadoop版本编译时报错，没有明显的错误日志
+* 9. 修改Hadoop版本编译时报错，没有明显的错误日志
 &nbsp;&nbsp;&nbsp;&nbsp;可以看编译错误的上面的warn级别的提示，这是因为我们为了防止包冲突在每个服务的assembly的配置文件里面distribution.xml 加了excludes排除标签，注释掉即可以编译通过。
 
-10. 启动时卡住,执行./start-all.sh
+* 10. 启动时卡住,执行./start-all.sh
 可以通过按回车执行下去，这个问题会在0.9.1进行修复
