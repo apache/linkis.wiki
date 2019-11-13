@@ -69,3 +69,9 @@ hive.security.authorization.enabled=true;
 * 11. 执行查询的时候启动engine报错：java.io.IOException: Cannot run program "/tmp/rootScript.sh": error=2, No such file or directory
 
 文件其实存在且有权限执行，这是因为没有安装expect导致的，可以通过```sudo yum -y install expect```
+
+* 12. CDH编译出来的包提交任务后报404，not found，服务都正常启动，这是因为cdh打出来的包中存在jasper-*相关的包，导致请求出错
+到服务的lib下面删掉这些包即可：```rm jasper-* ```
+
+* 13. 因为Linkis启动enine使用的是expect语法，在脚本中需要命令提示符界面展示为如此[root@localhost ~]#
+如果不是，需要修改，在.bashrc里面配置：export PS1='[\u@\h \W]\$ '
