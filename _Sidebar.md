@@ -92,6 +92,8 @@
 
 * [Submit an issue](https://github.com/WeBankFinTech/Linkis/issues/new/choose)
 
+## 升级文档
+
 ## 发布日志
 
 * [0.6.0 release log](https://github.com/WeBankFinTech/Linkis/wiki/0.6.0-release-log)
