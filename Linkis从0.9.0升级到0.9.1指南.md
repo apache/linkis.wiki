@@ -1,0 +1,57 @@
+>> 本文简单介绍Linkis从0.9.0升级到0.9.1的注意事项，Linkis新增了许多功能并修复了多个Issue，如果之前做过版本适配，您不需要按照新的安装包进行安装，可以通过该指南进行升级
+
+## 1. 下载对应的升级包
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;在release页面下载
+
+wedataSphere-linkis-from-0.9.0-udpdate-0.9.1.zip
+
+## 2.对应模块的升级步骤如下：
+### 2.1 不需要更新的模块
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+eureka模块不需要更新
+
+### 2.2 只需要更新Linkis的模块
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;只需要升级Linkis相关到包到0.9.1即可的模块：
+linkis-gateway
+linkis-metadata
+linkis-resourceManager
+linkis-ujes-hive-enginemanager
+linkis-ujes-hive-entrance
+linkis-ujes-jdbc-entrance
+linkis-ujes-python-entrance
+linkis-ujes-spark-entrance
+
+升级步骤：1.删掉0.9.0的包  2.解压对应的服务的目录拷贝包到对应的lib目录
+
+### 2.3 需要增加物料库相关包的模块：
+1.linkis-publicservice增加了bml支持加入了bml client
+```
+linkis-bmlclient-0.9.1.jar
+linkis-bmlcommon-0.9.1.jar
+linkis-gateway-httpclient-support-0.9.1.jar
+linkis-httpclient-0.9.1.jar
+```
+2.linkis-ujes-python-enginemanager和linkis-ujes-spark-enginemanager增加了bml支持加入了bml client
+```
+linkis-bmlclient-0.9.1.jar
+linkis-bmlcommon-0.9.1.jar
+linkis-bml-hook-0.9.1.jar
+linkis-gateway-httpclient-support-0.9.1.jar
+linkis-httpclient-0.9.1.jar
+```
+升级步骤：1.删掉0.9.0的包  2.解压对应的服务的目录拷贝包到对应的lib目录
+
+### 2.4 新加入的服务：linkis-bml
+下载linkis-bml的安装包解压后，在conf里面修改配置：
+1. application.yml 修改eureka的地址
+2. linkis.properties 配置Mybatis相关的配置：
+```
+wds.linkis.server.mybatis.datasource.url=jdbc:mysql://
+wds.linkis.server.mybatis.datasource.username=
+wds.linkis.server.mybatis.datasource.password=
+```
+3. 在导入bml的sql数据到mysql
+```
+cd db/;
+source linkis-bml.sql
+```
