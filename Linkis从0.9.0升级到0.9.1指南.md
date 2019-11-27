@@ -21,7 +21,11 @@ linkis-ujes-jdbc-entrance
 linkis-ujes-python-entrance
 linkis-ujes-spark-entrance
 
-升级步骤：1.删掉0.9.0的包  2.解压对应的服务的目录拷贝包到对应的lib目录
+升级步骤：
+
+1.删掉0.9.0的包  
+
+2.解压对应的服务的目录拷贝包到对应的lib目录
 
 ### 2.3 需要增加物料库相关包的模块：
 1.linkis-publicservice增加了bml支持加入了bml client
@@ -39,7 +43,11 @@ linkis-bml-hook-0.9.1.jar
 linkis-gateway-httpclient-support-0.9.1.jar
 linkis-httpclient-0.9.1.jar
 ```
-升级步骤：1.删掉0.9.0的包  2.解压对应的服务的目录拷贝包到对应的lib目录
+升级步骤：
+
+1.删掉0.9.0的包
+
+2.解压对应的服务的目录拷贝包到对应的lib目录
 
 ### 2.4 新加入的服务：linkis-bml
 下载linkis-bml的安装包解压后，在conf里面修改配置：
