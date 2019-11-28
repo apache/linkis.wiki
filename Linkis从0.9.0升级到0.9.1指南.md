@@ -13,7 +13,6 @@ eureka模块不需要更新
 ### 2.2 只需要更新Linkis的模块
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;只需要升级Linkis相关到包到0.9.1即可的模块：
 linkis-gateway
-linkis-metadata
 linkis-resourceManager
 linkis-ujes-hive-enginemanager
 linkis-ujes-hive-entrance
@@ -48,6 +47,21 @@ linkis-httpclient-0.9.1.jar
 1.删掉0.9.0的包
 
 2.解压对应的服务的目录拷贝包到对应的lib目录
+
+### 2.4 需要更新配置和包的服务：linkis-metadata
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;解压linkis-metadata的安装包后，需要修改conf里面的配置：
+1. application.yml 修改eureka的地址
+2. linkis.properties 配置Linkis的数据库和Hive元数据库地址的配置：
+```
+//Linkis的数据库连接信息
+wds.linkis.server.mybatis.datasource.url=jdbc:mysql://
+wds.linkis.server.mybatis.datasource.username=
+wds.linkis.server.mybatis.datasource.password=
+//Hive元数据库地址 不是hiveServer2
+hive.meta.url=
+hive.meta.user=
+hive.meta.password=
+```
 
 ### 2.4 新加入的服务：linkis-bml
 下载linkis-bml的安装包解压后，在conf里面修改配置：
