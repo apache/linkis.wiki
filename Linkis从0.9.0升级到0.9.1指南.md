@@ -63,7 +63,7 @@ hive.meta.user=
 hive.meta.password=
 ```
 
-### 2.4 新加入的服务：linkis-bml
+### 2.5 新加入的服务：linkis-bml
 下载linkis-bml的安装包解压后，在conf里面修改配置：
 1. application.yml 修改eureka的地址
 2. linkis.properties 配置Mybatis相关的配置：
