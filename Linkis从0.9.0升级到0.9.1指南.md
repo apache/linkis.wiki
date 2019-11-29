@@ -12,13 +12,13 @@ eureka模块不需要更新
 
 ### 2.2 只需要更新Linkis的模块
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;只需要升级Linkis相关到包到0.9.1即可的模块：
-linkis-gateway
-linkis-resourceManager
-linkis-ujes-hive-enginemanager
-linkis-ujes-hive-entrance
-linkis-ujes-jdbc-entrance
-linkis-ujes-python-entrance
-linkis-ujes-spark-entrance
+1. linkis-gateway
+2. linkis-resourceManager
+3. linkis-ujes-hive-enginemanager
+4. linkis-ujes-hive-entrance
+5. linkis-ujes-jdbc-entrance
+6. linkis-ujes-python-entrance
+7. linkis-ujes-spark-entrance
 
 升级步骤：
 
