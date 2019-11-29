@@ -47,6 +47,11 @@ linkis-httpclient-0.9.1.jar
 ```
 netty-3.6.2.Final.jar
 ```
+另外需要在linkis.properties 配置gateway的地址：
+```
+wds.linkis.gateway.ip=127.0.0.1
+wds.linkis.gateway.port=9001
+```
 2.linkis-ujes-python-enginemanager和linkis-ujes-spark-enginemanager增加了bml支持加入了bml client
 ```
 linkis-bmlclient-0.9.1.jar
