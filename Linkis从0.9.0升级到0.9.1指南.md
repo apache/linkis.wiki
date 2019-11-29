@@ -26,6 +26,15 @@ linkis-ujes-spark-entrance
 
 2.解压对应的服务的目录拷贝包到对应的lib目录
 
+linkis-gateway需要修改linkis.properties的配置：
+```
+#新加参数
+wds.linkis.gateway.conf.enable.token.auth=true
+#修改如下参数
+wds.linkis.gateway.conf.url.pass.auth=/dws/
+```
+linkis-gateway需要新拷贝代理配置token.properties到conf目录:
+
 ### 2.3 需要增加物料库相关包的模块：
 1.linkis-publicservice增加了bml支持加入了bml client
 ```
@@ -33,6 +42,10 @@ linkis-bmlclient-0.9.1.jar
 linkis-bmlcommon-0.9.1.jar
 linkis-gateway-httpclient-support-0.9.1.jar
 linkis-httpclient-0.9.1.jar
+```
+另外还增加了netty的包：
+```
+netty-3.6.2.Final.jar
 ```
 2.linkis-ujes-python-enginemanager和linkis-ujes-spark-enginemanager增加了bml支持加入了bml client
 ```
