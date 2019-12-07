@@ -74,3 +74,10 @@ hive.security.authorization.enabled=true;
 
 * 13. 因为Linkis启动enine使用的是expect语法，在脚本中需要命令提示符界面展示为如此[root@localhost ~]#
 如果不是，需要修改，在.bashrc里面配置：export PS1='[\u@\h \W]\$ '
+
+* 14. 当出现启动engine的失败日志时：
+
+ERROR DWCException{errCode=20010, desc='EngineManagerErrorException: errCode: 20019 ,desc: init engine failed! Unknown error, please ask admin for help. ,ip: 127.0.0.1 ,port: 12007 ,serviceKind: hiveEngineManager', ip='127.0.0.1', port=12008, serviceKind='hiveEntrance'}
+
+
+一般出现engine初始化失败时，需要先去看对于的ujes-engineManager的日志，看是什么原因导致，如果没有对应日志再接着去看对应的ujes-entrance的日志，看是不是entrance有问题。一般堆栈会告诉你为什么启动失败，大部分是配置的问题导致或者Jar包冲突导致
