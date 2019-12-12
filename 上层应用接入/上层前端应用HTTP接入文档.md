@@ -26,7 +26,7 @@ Linkis在前后端进行交互的时候，定义了一套自己的接口规范�
 
 ### 1).提交执行
 
-- 接口 `/api/rest_j/entrance/execute`
+- 接口 `/api/rest_j/v1/entrance/execute`
 
 - 提交方式 `POST`
 
@@ -56,7 +56,7 @@ Linkis在前后端进行交互的时候，定义了一套自己的接口规范�
 		"source":{
 			"scriptPath": "/home/Linkis/Linkis.sql"
 		},
-    "websocketTag":"37fcbd8b762d465a0c870684a0261c6e"
+        "websocketTag":"37fcbd8b762d465a0c870684a0261c6e"
 	}
 }
 ```
@@ -94,7 +94,7 @@ Linkis在前后端进行交互的时候，定义了一套自己的接口规范�
 
 ### 2).获取状态
 
-- 接口 `/api/rest_j/entrance/${execID}/status`
+- 接口 `/api/rest_j/v1/entrance/${execID}/status`
 
 - 提交方式 `GET`
 
@@ -114,7 +114,7 @@ Linkis在前后端进行交互的时候，定义了一套自己的接口规范�
 
 ### 3).获取日志
 
-- 接口 `/api/rest_j/entrance/${execID}/log?fromLine=${fromLine}&size=${size}`
+- 接口 `/api/rest_j/v1/entrance/${execID}/log?fromLine=${fromLine}&size=${size}`
 
 - 提交方式 `GET`
 
@@ -137,7 +137,7 @@ Linkis在前后端进行交互的时候，定义了一套自己的接口规范�
 
 ### 4).获取进度
 
-- 接口 `/api/rest_j/entrance/${execID}/progress`
+- 接口 `/api/rest_j/v1/entrance/${execID}/progress`
 
 - 提交方式 `GET`<br>
 
@@ -173,7 +173,7 @@ Linkis在前后端进行交互的时候，定义了一套自己的接口规范�
 
 ### 5).kill任务
 
-- 接口 `/api/rest_j/entrance/${execID}/kill`
+- 接口 `/api/rest_j/v1/entrance/${execID}/kill`
 
 - 提交方式 `POST`
 
