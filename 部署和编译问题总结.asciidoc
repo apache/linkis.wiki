@@ -18,10 +18,9 @@
 其他的环境变量对应的参数：
 
 ```
-val HADOOP_HOME = CommonVars[String]("hadoop.home", CommonVars[String]("HADOOP_HOME", "/appcom/Install/hadoop").getValue)
-val HADOOP_CONF_DIR = CommonVars[String]("hadoop.config.dir", CommonVars[String]("HADOOP_CONF_DIR", "/appcom/config/hadoop-config").getValue)
-val SPARK_CONF_DIR = CommonVars[String]("spark.config.dir", CommonVars[String]("SPARK_CONF_DIR", "/appcom/config/spark-config").getValue)
-val HIVE_CONF_DIR = CommonVars[String]("hive.config.dir", CommonVars[String]("HIVE_CONF_DIR", "/appcom/config/hive-config").getValue)
+hadoop.config.dir=/appcom/config/hadoop-config
+spark.config.dir=/appcom/config/spark-config
+hive.config.dir=/appcom/config/hive-config
 ```
 
 * 4.查询时报资源不足，异常中有ResourceManager的信息，需要查看linkis-ResourceManager的日志：
