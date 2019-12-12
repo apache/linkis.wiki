@@ -33,31 +33,28 @@ Linkis在前后端进行交互的时候，定义了一套自己的接口规范�
 ```json
 {
  	"method":"/api/rest_j/v1/entrance/execute",
- 	"data":{
-		"params": {
-			"variable":{
-				"k1":"v1"
-			},
-			"configuration":{
-				"special":{
-					"k2":"v2"
-				},
-				"runtime":{
-					"k3":"v3"
-				},
-				"startup":{
-					"k4":"v4"
-				}
-			}
-		},
-		"executeApplicationName":"spark",
-		"executionCode":"show tables",
-		"runType":"sql",
-		"source":{
-			"scriptPath": "/home/Linkis/Linkis.sql"
-		},
-        "websocketTag":"37fcbd8b762d465a0c870684a0261c6e"
-	}
+ 	"params": {
+    	"variable":{
+    		"k1":"v1"
+    	},
+    	"configuration":{
+    		"special":{
+    			"k2":"v2"
+    		},
+    		"runtime":{
+    			"k3":"v3"
+    		},
+    		"startup":{
+    			"k4":"v4"
+    		}
+    	}
+    },
+    "executeApplicationName":"spark",
+    "executionCode":"show tables",
+    "runType":"sql",
+    "source":{
+    	"scriptPath": "/home/Linkis/Linkis.sql"
+    }
 }
 ```
 
