@@ -14,14 +14,15 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;可以通过配置对应服务的conf目录下的linkis.properties和linkis-engine.properties(EM才有)   hadoop.config.dir参数
 
-&nbsp;&nbsp;&nbsp;&nbsp;另外正常如果环境变量有配置，应该是可以在Java应用里面读取到环境变量的，可以在~/.bashrc进行配置
-其他的环境变量对应的参数：
-
 ```
 hadoop.config.dir=/appcom/config/hadoop-config
 spark.config.dir=/appcom/config/spark-config
 hive.config.dir=/appcom/config/hive-config
 ```
+
+&nbsp;&nbsp;&nbsp;&nbsp;另外正常如果环境变量有配置，应该是可以在Java应用里面读取到环境变量的，可以在~/.bashrc进行配置
+
+
 
 * 4.查询时报资源不足，异常中有ResourceManager的信息，需要查看linkis-ResourceManager的日志：
 
