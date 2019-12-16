@@ -1,10 +1,10 @@
-### Linkis生产部署参考指南
+## Linkis生产部署参考指南
 
-#### 1.介绍
+### 1.介绍
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Linkis已经在微众银行大数据生产平台稳定运行两年有余，开发运维人员总结出了一套Linkis生产部署的指南，以让Linkis在稳定运行的基础上发挥出它最大的性能，同时也能够节约服务器资源，降低使用成本。指南包括部署方式的选择和参数配置两大类，最后Linkis在测试环境中也久经压测考验，我们会将我们压测的实践和经验在第四章中给出。
 
-#### 2.部署方案选择
+### 2.部署方案选择
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Linkis的单机部署方式简单，但是不能用于生产环境，因为过多的进程在同一个服务器上会让服务器压力过大。
 
@@ -30,7 +30,7 @@
 
 下面提供一份参考部署方案。
 
-##### 2.1 同时使用人数10-50
+#### 2.1 同时使用人数10-50
 
 **1).服务器配置最优推荐**:4台服务器，分别命名为S1,S2,S3,S4
 
@@ -70,7 +70,7 @@ b)EngineManager微服务
 | wds.linkis.enginemanager.protected.cores.max | 用于指定该EM进程用于保护的核数 | 2(意味着最多可以使用18(20-2)核数) |
 | wds.linkis.enginemanager.protected.engine.instances | 用于指定该EM进程用于保护的引擎个数 | 1(意味着最多可以启动19(20-1)个引擎) |
 
-##### 2.2 同时使用人数 50-100
+#### 2.2 同时使用人数 50-100
 
 **1).服务器配置推荐**:7台服务器，分别命名为S1,S2..S7
 
@@ -107,7 +107,7 @@ b)EngineManager微服务
 | wds.linkis.enginemanager.protected.cores.max | 用于指定该EM进程用于保护的核数 | 2(意味着最多可以使用18(20-2)核数) |
 | wds.linkis.enginemanager.protected.engine.instances | 用于指定该EM进程用于保护的引擎个数 | 1(意味着最多可以启动19(20-1)个引擎) |
 
-##### 2.3 同时使用人数 100-300
+#### 2.3 同时使用人数 100-300
 
 **1).服务器配置推荐**:11台服务器，分别命名为S1,S2..S11
 
@@ -144,7 +144,7 @@ b)EngineManager微服务
 | wds.linkis.enginemanager.protected.cores.max | 用于指定该EM进程用于保护的核数 | 2(意味着最多可以使用18(20-2)核数) |
 | wds.linkis.enginemanager.protected.engine.instances | 用于指定该EM进程用于保护的引擎个数 | 1(意味着最多可以启动19(20-1)个引擎) |
 
-##### 2.4 同时使用人数 300-500
+#### 2.4 同时使用人数 300-500
 
 **1).服务器配置推荐**15台服务器，分别命名为S1,S2,S3,S4
 
@@ -181,7 +181,7 @@ b)EngineManager微服务
 | wds.linkis.enginemanager.protected.cores.max | 用于指定该EM进程用于保护的核数 | 2(意味着最多可以使用18(20-2)核数) |
 | wds.linkis.enginemanager.protected.engine.instances | 用于指定该EM进程用于保护的引擎个数 | 1(意味着最多可以启动19(20-1)个引擎) |
 
-##### 2.5 同时使用人数 500以上
+#### 2.5 同时使用人数 500以上
 
 **1).服务器配置推荐**:25台服务器，命名为S1,S2..S19,S25
 
@@ -222,11 +222,11 @@ b)EngineManager微服务
 | wds.linkis.enginemanager.protected.cores.max | 用于指定该EM进程用于保护的核数 | 2(意味着最多可以使用18(20-2)核数) |
 | wds.linkis.enginemanager.protected.engine.instances | 用于指定该EM进程用于保护的引擎个数 | 1(意味着最多可以启动19(20-1)个引擎) |
 
-#### 3.其他通用参数配置
+### 3.其他通用参数配置
 
 Linkis除了Entrance和EngineManager两类微服务外,还有其他的微服务也有自身的参数进行配置。
 
-##### 3.1 PublicService自定义配置
+#### 3.1 PublicService自定义配置
 
 publicService微服务承载了Linkis运行的各类辅助性功能，包括文件编辑保存，结果集读取等内容。
 
@@ -235,17 +235,17 @@ publicService微服务承载了Linkis运行的各类辅助性功能，包括文�
 | wds.linkis.workspace.filesystem.get.timeout | 用于指定获取文件系统的超时时间 | 10000(单位是ms) |
 | wds.linkis.workspace.resultset.download.maxsize | 用于指定下载结果集的最多行数 | 5000(最多下载5000)或-1(全量下载) |
 
-##### 3.2 Engine类微服务
+#### 3.2 Engine类微服务
 
 引擎类的微服务是随时启随时用的，包括spark、hive以及python引擎，引擎类的微服务的配置参数需要在EngineManager的安装目录中的conf下面的linkis-engine.properties中进行修改。
 
 | 参数名称 | 参数作用 | 建议参数值 |
 | --- | --- | --- |
 | wds.linkis.engine.max.free.time | 用于指定一个引擎如果空闲多久会被kill | 3h(意味着一个引擎没有执行任务三小时后，就会被自动kill) |
-|   |   |   |
 
 
 
-#### 4.总结
+
+### 4.总结
 
 Linkis的部署方案和使用方式息息相关，同时使用人数是最大的影响因素，为了能够让使用者能够舒适地使用，同时降低集群服务器成本，需要运维开发人员进行尝试，听取用户反馈，如果已经部署的方案不合适，需要适时恰当地进行部署方案的更改。
