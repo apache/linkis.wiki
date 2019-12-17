@@ -113,3 +113,11 @@ val KEYTAB_HOST_ENABLED = CommonVars("wds.linkis.keytab.host.enabled", false)
 首先，当然可以。部署用户只是为了方便使用的用户。linkis-gateway支持通过配置LDAP服务和SSO服务进行访问，本身没有用户校验体系，比如要开启LDAP服务访问，你只要在linkis-gateway的配置文件里面配置linkis.properties您的LDAP服务端的配置如下：
 wds.linkis.ldap.proxy.url=ldap://127.0.0.1:389/#您的LDAP服务URL
 wds.linkis.ldap.proxy.baseDN=dc=webank,dc=com#您的LDAP服务的配置
+
+* 17.在跑linkis的计算任务时，启动engine的过程只前端报出资源不足，然后对应的enginemanager有错误日志，说找不到对应的服务
+错误如下：
+
+```
+ DWCException{errCode=10051, desc='The instance aiops05:9109 of application pythonEngineManager is not exists.', ip='localhost', port=1473, serviceKind='pythonEngine'}
+```
+这个是因为启动的engine不识别该主机名，需要在/etc/hosts里面加上一行配置：ip  hostname
