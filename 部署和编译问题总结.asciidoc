@@ -118,6 +118,6 @@ wds.linkis.ldap.proxy.baseDN=dc=webank,dc=com#您的LDAP服务的配置
 错误如下：
 
 ```
- DWCException{errCode=10051, desc='The instance aiops05:9109 of application pythonEngineManager is not exists.', ip='localhost', port=1473, serviceKind='pythonEngine'}
+ DWCException{errCode=10051, desc='The instance localhost:9109 of application pythonEngineManager is not exists.', ip='localhost', port=1473, serviceKind='pythonEngine'}
 ```
 这个是因为启动的engine不识别该主机名，需要在/etc/hosts里面加上一行配置：ip  hostname
