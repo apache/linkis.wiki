@@ -22,6 +22,8 @@
 
 * [WebSocket接入文档](https://github.com/WeBankFinTech/Linkis/wiki/%E4%B8%8A%E5%B1%82%E5%89%8D%E7%AB%AF%E5%BA%94%E7%94%A8WebSocket%E6%8E%A5%E5%85%A5%E6%96%87%E6%A1%A3)
 
+* [通过JDBC连接Linkis](https://github.com/WeBankFinTech/Linkis/wiki/%E9%80%9A%E8%BF%87JDBC%E8%BF%9E%E6%8E%A5Linkis)
+
 ## 底层已支持的计算存储引擎
 
 * [如何快速实现新的底层引擎](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E5%BC%95%E6%93%8E%E5%BC%80%E5%8F%91%E6%96%87%E6%A1%A3)
