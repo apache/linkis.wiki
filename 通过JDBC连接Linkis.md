@@ -27,7 +27,7 @@
         //2. 获得连接：jdbc:linkis://gatewayIP:gatewayPort   帐号和密码对应前端的帐号密码
         Connection connection =  DriverManager.getConnection("jdbc:linkis://127.0.0.1:9001","username","password");
 
-        //3. 穿件statement 和执行查询
+        //3. 创建statement 和执行查询
         Statement st= connection.createStatement();
         ResultSet rs=st.executeQuery("show tables");
         //4.处理数据库的返回结果(使用ResultSet类)
