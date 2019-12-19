@@ -4,7 +4,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;确认：wds.linkis.workspace.filesystem.hdfsuserrootpath.prefix=hdfs:///tmp/linkis/ 是不是hdfs://开头
 
-&nbsp;&nbsp;&nbsp;&nbsp;再确认/tmp/linkis目录下是不是有用户目录比如：/tmp/linkis/hadoop
+&nbsp;&nbsp;&nbsp;&nbsp;再确认/tmp/linkis目录下是不是有用户目录，这里的用户是指前端登录用户，比如hadoop用户登录，那么要建立：/tmp/linkis/hadoop目录，如果目录存在确认目录权限登录用户可以操作，如果还是不行可以参考publicservice的报错，错误会说明权限还是路径问题
 
 * 2.怎么调整任务使用的yarn队列：
 
