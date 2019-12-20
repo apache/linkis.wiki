@@ -127,4 +127,5 @@ wds.linkis.ldap.proxy.baseDN=dc=webank,dc=com#您的LDAP服务的配置
 ```
 org.apache.hadoop.fs.UnsupportedFileSystemException: No FileSystem for scheme "hdfs"
 ```
-这个是因为hadoop版本从2升级到3后，hdfsclient的包有做改变，在2的版本为hadoop-hdfs，到3后改为hadoop-client开头，拷贝到对应的目录即可。
+
+这个是因为hadoop版本从2升级到3后，hdfsclient的包有做改变，在2的版本为hadoop-hdfs，到3后改为hadoop-client开头，拷贝到对应的目录即可。另外hadoop3还需要在core-site.xml里面配置：fs.hdfs.impl=org.apache.hadoop.hdfs.DistributedFileSystem
