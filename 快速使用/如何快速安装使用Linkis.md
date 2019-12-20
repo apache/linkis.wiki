@@ -393,7 +393,7 @@
     
   如下图，如您的Eureka主页出现以下微服务，则表示服务都启动成功，可以正常对外提供服务了：
     
-  ![Eureka](/images/安装部署/services.png)
+  ![Eureka](images/安装部署/services.png)
 
 
 ### 5. 快速使用Linkis
