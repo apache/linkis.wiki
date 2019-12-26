@@ -129,3 +129,11 @@ org.apache.hadoop.fs.UnsupportedFileSystemException: No FileSystem for scheme "h
 ```
 
 这个是因为hadoop版本从2升级到3后，hdfsclient的包有做改变，在2的版本为hadoop-hdfs，到3后改为hadoop-hdfs-client开头，拷贝到对应的目录即可。另外hadoop3还需要在core-site.xml里面配置：fs.hdfs.impl=org.apache.hadoop.hdfs.DistributedFileSystem
+
+* 19. 首次上传资源失败
+```
+errorCode 50073, desc:提交上传资源任务失败
+```
+这个是一个已经在0.9.2修复的问题，现在可以通过换包解决问题
+
+
