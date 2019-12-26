@@ -29,7 +29,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;依赖Python、Hadoop、Hive和Spark，分布式安装模式，包含Python引擎、Hive引擎和Spark引擎，需要用户的Linux环境先安装好了Hadoop、Hive和Spark。
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;标准版允许用户提交Spark脚本（包含SparkSQL、Pyspark和Scala）、HiveQL和Python脚本。
-**请注意：安装标准版需要机器内存在10G以上** 如果机器内存不够，需要修改每个服务的启动脚本的默认内存，如：linkis-ujes-spark-engineManager/bin/start-spark-enginemanager.sh修改`DWS_ENGINE_MANAGER_HEAP_SIZE`的默认大小
+**请注意：安装标准版需要机器内存在10G以上** 如果机器内存不够，需要添加或者修改环境变量：`export SERVER_HEAP_SIZE="512M"`
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;点我进入[标准版Linkis环境准备](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8Linkis#%E5%9B%9B%E6%A0%87%E5%87%86%E7%89%88linkis%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87)
 
@@ -86,12 +86,12 @@
 ```
         
 ```properties
-   
+    SSH_PORT=22        #指定SSH端口，如果单机版本安装可以不配置
     deployUser=hadoop      #指定部署用户
     LINKIS_INSTALL_HOME=/appcom/Install/Linkis    # 指定安装目录
     WORKSPACE_USER_ROOT_PATH=file:///tmp/hadoop    # 指定用户根目录，一般用于存储用户的脚本文件和日志文件等，是用户的工作空间。
     RESULT_SET_ROOT_PATH=file:///tmp/linkis   # 结果集文件路径，用于存储Job的结果集文件
-       
+    #HDFS_USER_ROOT_PATH=hdfs:///tmp/linkis   #精简版安装需要注释该参数
 ```
         
    （2）修改数据库配置 
@@ -201,6 +201,9 @@
     HIVE_META_USER=   # HiveMeta元数据库的用户
     HIVE_META_PASSWORD=    # HiveMeta元数据库的密码
 
+    # 配置hadoop/hive/spark的配置目录 
+    HADOOP_CONF_DIR=/appcom/config/hadoop-config  #hadoop的conf目录
+    HIVE_CONF_DIR=/appcom/config/hive-config   #hive的conf目录
 ```
         
    （2）修改数据库配置 
@@ -314,7 +317,7 @@
 ```
         
 ```properties
-   
+    SSH_PORT=22        #指定SSH端口，如果单机版本安装可以不配置
     deployUser=hadoop      #指定部署用户
     LINKIS_INSTALL_HOME=/appcom/Install/Linkis    # 指定安装目录
     WORKSPACE_USER_ROOT_PATH=file:///tmp/hadoop    # 指定用户根目录，一般用于存储用户的脚本文件和日志文件等，是用户的工作空间。
@@ -324,7 +327,11 @@
     HIVE_META_URL=jdbc://...   # HiveMeta元数据库的URL
     HIVE_META_USER=   # HiveMeta元数据库的用户
     HIVE_META_PASSWORD=    # HiveMeta元数据库的密码
-
+    
+    # 配置hadoop/hive/spark的配置目录 
+    HADOOP_CONF_DIR=/appcom/config/hadoop-config  #hadoop的conf目录
+    HIVE_CONF_DIR=/appcom/config/hive-config   #hive的conf目录
+    SPARK_CONF_DIR=/appcom/config/spark-config #spark的conf目录
 ```
 
    （2）修改数据库配置 
@@ -371,7 +378,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;如果有错误信息，可以查看具体报错原因。
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;您也可以通过查看我们的[常见问题](https://github.com/WeBankFinTech/Linkis/wiki/FAQ)，获取问题的解答。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;您也可以通过查看我们的[常见问题](https://github.com/WeBankFinTech/Linkis/wiki/%E9%83%A8%E7%BD%B2%E5%92%8C%E7%BC%96%E8%AF%91%E9%97%AE%E9%A2%98%E6%80%BB%E7%BB%93)，获取问题的解答。
 
 ### 4. 快速启动Linkis
 
