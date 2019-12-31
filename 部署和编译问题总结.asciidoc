@@ -138,3 +138,10 @@ errorCode 50073, desc:提交上传资源任务失败
 这个是一个已经在0.9.2修复的问题，现在可以通过换包解决问题，jar包可以编译linkis-bml-server模块获取，或者
 通过云盘下载链接: https://pan.baidu.com/s/10QF7n0jvMQlTUyeVYnxLrw 提取码: j435
 
+* 20. httpclient包冲突导致：`Error creating bean with name 'scopedTarget.eurekaClient' `
+
+```
+Caused by: java.lang.NoSuchFieldError: INSTANCE
+```
+
+这个是httpclient的包冲突了，在lib目录下grep httpclient-，然后可以只保留httpclient-4.5.4.jar这个包
