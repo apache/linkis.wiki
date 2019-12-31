@@ -392,6 +392,7 @@
   如果您没有在config.sh指定EUREKA_INSTALL_IP和EUREKA_INSTALL_IP，则HTTP地址为：http://127.0.0.1:20303
     
   如下图，如您的Eureka主页出现以下微服务，则表示服务都启动成功，可以正常对外提供服务了：
+
   __注意:__其中标红的为DSS服务，其余为Linkis服务，如果只使用linkis可以忽略标红的部分
     
   ![Eureka](https://github.com/WeBankFinTech/Linkis/raw/master/docs/zh_CN/images/ch1/Eureka_homepage.png)
