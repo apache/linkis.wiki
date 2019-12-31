@@ -102,10 +102,11 @@ if(KERBEROS_ENABLE.getValue) {
 ```
 用户只要在每个服务的配置文件里面，linkis.properties和linkis-engine.properties配置以下参数即可：
 ```
-val KERBEROS_ENABLE = CommonVars("wds.linkis.keytab.enable", false)
-val KEYTAB_FILE = CommonVars("wds.linkis.keytab.file", "/appcom/keytab/")
-val kEYTAB_HOST = CommonVars("wds.linkis.keytab.host", "127.0.0.1")
-val KEYTAB_HOST_ENABLED = CommonVars("wds.linkis.keytab.host.enabled", false)
+wds.linkis.keytab.enable=true
+wds.linkis.keytab.file=/appcom/keytab/ #keytab放置目录，该目录存储的是多个用户的username.keytab的文件
+wds.linkis.keytab.host.enabled=false #是否带上principle客户端认证
+wds.linkis.keytab.host=127.0.0.1 #principle认证需要带上的客户端IP
+
 ```
 
 * 16.关于DSS和Linkis除了支持部署用户登录可以配置其他用户登录吗?
