@@ -112,8 +112,11 @@ wds.linkis.keytab.host=127.0.0.1 #principle认证需要带上的客户端IP
 * 16.关于DSS和Linkis除了支持部署用户登录可以配置其他用户登录吗?
 
 首先，当然可以。部署用户只是为了方便使用的用户。linkis-gateway支持通过配置LDAP服务和SSO服务进行访问，本身没有用户校验体系，比如要开启LDAP服务访问，你只要在linkis-gateway的配置文件里面配置linkis.properties您的LDAP服务端的配置如下：
+```
 wds.linkis.ldap.proxy.url=ldap://127.0.0.1:389/#您的LDAP服务URL
 wds.linkis.ldap.proxy.baseDN=dc=webank,dc=com#您的LDAP服务的配置
+```
+
 用户如果需要执行任务，还需在linux服务器上面建立相应用户名的用户，如果是标准版本该用户需要能执行Spark和hive任务，并需要在本地工作空间和HDFS目录/tmp/linkis建立对应的用户名目录。
 
 * 17.在跑linkis的计算任务时，启动engine的过程只前端报出资源不足，然后对应的enginemanager有错误日志，说找不到对应的服务
