@@ -148,3 +148,11 @@ Caused by: java.lang.NoSuchFieldError: INSTANCE
 ```
 
 这个是httpclient的包冲突了，在lib目录下grep httpclient-，然后可以只保留httpclient-4.5.4.jar这个包
+
+* 21. Spark版本不一致导致的json4s包冲突问题，报错如下：
+
+```
+caused by: java.lang.NoSuchMethodError: org.json4s.jackson.jsonMethod$
+```
+
+这个是因为Spark jars的json4s和linkis-ujes-spark-enginemanager/lib 包里面的json4s版本不一致，官方发布release时会在后面注明Spark的支持版本，如果不一致会存在该问题。解决办法将Spark jars里面的json4s的包替换掉linkis-ujes-spark-enginemanager/lib 包里面的json4s版本。另外netty包也可能存在冲突，可按Json4s的方法进行处理
