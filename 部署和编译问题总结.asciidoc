@@ -139,8 +139,7 @@ org.apache.hadoop.fs.UnsupportedFileSystemException: No FileSystem for scheme "h
 ```
 errorCode 50073, desc:提交上传资源任务失败
 ```
-这个是一个已经在0.9.2修复的问题，现在可以通过换包解决问题，jar包可以编译linkis-bml-server模块获取，或者
-通过云盘下载链接: https://pan.baidu.com/s/10QF7n0jvMQlTUyeVYnxLrw 提取码: j435
+这个已经在0.9.2修复该问题，现在可以通过换包解决问题
 
 * 20. httpclient包冲突导致：`Error creating bean with name 'scopedTarget.eurekaClient' `
 
