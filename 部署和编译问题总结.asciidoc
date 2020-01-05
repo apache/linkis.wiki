@@ -156,3 +156,10 @@ caused by: java.lang.NoSuchMethodError: org.json4s.jackson.jsonMethod$
 ```
 
 这个是因为Spark jars的json4s和linkis-ujes-spark-enginemanager/lib 包里面的json4s版本不一致，官方发布release时会在后面注明Spark的支持版本，如果不一致会存在该问题。解决办法将Spark jars里面的json4s的包替换掉linkis-ujes-spark-enginemanager/lib 包里面的json4s版本。另外netty包也可能存在冲突，可按Json4s的方法进行处理
+
+* 22. 关于如果报错日志怎么查看问题
+
+- 备注：sql/scala/py对应Spark引擎  hql对应hive引擎 python对应python引擎
+- 如果是执行任务日志报错，那么可以从以下加个地方看，linkis-ujes-spark/hive/python-entrance/log/linkis.out、linkis-ujes-spark/hive/python-enginemanager/linkis.out和linkis-resourcemanager/linkis.out。一般正常会集中在engineManager的日志中。
+- 如果是执行任务一直在排队中，那么确认对应的entrance是否有启动起来，可以可以linkis-ujes-spark/hive/python-entrance/log/linkis.out的日志。
+- 如果是前端接口报错，先通过F12把浏览器的控制台打开再刷新页面可以看到错误的接口，然后通过接口判断是哪个服务出错：/api/rest_j/v1/publicservice/openfile v1后面对应的即是后台服务，比如这里就是publicservice服务对应的linkis-publicservice
