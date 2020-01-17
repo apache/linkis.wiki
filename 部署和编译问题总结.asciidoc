@@ -43,7 +43,7 @@ hive.meta.password=
 
 &nbsp;&nbsp;&nbsp;&nbsp;这是因为右侧的数据库我们是限制了权限的，而这个依赖hive开启授权访问：
 hive.security.authorization.enabled=true; 
-可以参考：https://blog.csdn.net/yancychas/article/details/84202400
+可以参考：https://blog.csdn.net/yancychas/article/details/84202400，如果配置了该参数还没有的话，那就需要给这个用户授予相应的库表权限，执行grant语句，可以参考相同的链接授权部分。
 
 &nbsp;&nbsp;&nbsp;&nbsp;如果不想开启可以修改：com/webank/wedatasphere/linkis/metadata/hive/dao/impl/HiveMetaDao.xml的sql去掉权限控制部分
 
