@@ -59,7 +59,7 @@ hive.security.authorization.enabled=true;
 
 * 9.修改Hadoop版本编译时报错，没有明显的错误日志
 
-&nbsp;&nbsp;&nbsp;&nbsp;可以看编译错误的上面的warn级别的提示，这是因为我们为了防止包冲突在每个服务的assembly的配置文件里面distribution.xml 加了excludes排除标签，注释掉即可以编译通过。
+&nbsp;&nbsp;&nbsp;&nbsp;可以看编译错误的上面的warn级别的提示，这是因为我们为了防止包冲突在每个服务的assembly的配置文件里面distribution.xml 加了excludes排除标签，注释掉即可以编译通过。或者可以通过修改assembly的配置文件distribution.xml这个参数为false： <useStrictFiltering>false</useStrictFiltering>
 
 * 10.关于怎么查看是哪个微服务出错导致失败，比如如下错误：
 ```
@@ -166,4 +166,5 @@ caused by: java.lang.NoSuchMethodError: org.json4s.jackson.jsonMethod$
 
 
 * 23. 关于用户在hive里面配置的额外包的问题
+
 linkis的hive-engine编译出来是不会带有用户额外包的，比如hive的hook，udf等。用户需要手动拷贝相关包到linkis-ujes-hive-engineManager/lib目录
