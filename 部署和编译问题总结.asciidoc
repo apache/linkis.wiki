@@ -135,11 +135,12 @@ org.apache.hadoop.fs.UnsupportedFileSystemException: No FileSystem for scheme "h
 
 这个是因为hadoop版本从2升级到3后，hdfsclient的包有做改变，在2的版本为hadoop-hdfs，到3后改为hadoop-hdfs-client开头，拷贝到对应的目录即可。另外hadoop3还需要在core-site.xml里面配置：fs.hdfs.impl=org.apache.hadoop.hdfs.DistributedFileSystem
 
-* 19. 首次上传资源失败
-```
-errorCode 50073, desc:提交上传资源任务失败
-```
-这个已经在0.9.2修复该问题，现在可以通过换包解决问题
+
+* 19. 服务启动的时候报检测服务启动失败，但是对应的服务没有错误日志
+
+这个是机器性能导致在自动检测的时候服务还没有启动完成。可以看下eureka的页面，如果eureka的页面有相应的服务就是正常的。自动检测是在start-all脚本中存在的，默认3s开始检测，如果机器性能较差，会存在检测有误的情况
+
+
 
 * 20. httpclient包冲突导致：`Error creating bean with name 'scopedTarget.eurekaClient' `
 
