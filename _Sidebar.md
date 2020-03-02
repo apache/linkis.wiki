@@ -68,7 +68,7 @@
 
 ## 开发规范
 
-* [如何Debug Linkis](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95Debug-Linkis)
+* [如何Debug Linkis](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E5%92%8CDSS%E8%B0%83%E8%AF%95%E6%96%87%E6%A1%A3)
 
 * [开发规范说明](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E5%BC%80%E5%8F%91%E8%A7%84%E8%8C%83%E8%AF%B4%E6%98%8E)
 
