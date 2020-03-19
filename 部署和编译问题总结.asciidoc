@@ -47,6 +47,12 @@ hive.security.authorization.enabled=true;
 
 &nbsp;&nbsp;&nbsp;&nbsp;如果不想开启可以修改：com/webank/wedatasphere/linkis/metadata/hive/dao/impl/HiveMetaDao.xml的sql去掉权限控制部分
 
+以hadoop为例：
+进入hive client 查看hadoop用户数据库授权情况：
+show grant user hadoop on database default;
+给用户数据库授权情况：
+grant all on database default to user hadoop;
+
 * 7.在页面上查询hive后，查询出来的数据有问题，只有一个default库
 
 &nbsp;&nbsp;&nbsp;&nbsp;这是因为linkis-ujes-hive-enginemanager没有读取到hive的环境变量：HIVE_CONF_DIR
