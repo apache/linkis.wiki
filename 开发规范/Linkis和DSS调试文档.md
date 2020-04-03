@@ -77,6 +77,7 @@ dss-server:dss-server
 因为这两个服务的配置文件在conf目录，需要设置conf目录为resource，如下图
 ![04](https://raw.githubusercontent.com/wiki/WeBankFinTech/Linkis/images/debug/04.png)
 令外PublicService需要在pom里面加入public-Module模块。
+另外resourcemanagerserver的resource有在pom里面exclude，需要去掉排除，或者替换为其他目录
 ```
 <dependency>
  <groupId>com.webank.wedatasphere.linkis</groupId>
