@@ -12,6 +12,9 @@
 
 * [如何启动Linkis某个服务](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%90%AF%E5%8A%A8Linkis%E6%9F%90%E4%B8%AA%E6%9C%8D%E5%8A%A1)
 
+* [生产部署参考指南](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E7%94%9F%E4%BA%A7%E9%83%A8%E7%BD%B2%E5%8F%82%E8%80%83%E6%8C%87%E5%8D%97)
+
+
 ## 上层应用如何接入
 
 * [Java SDK文档](https://github.com/WeBankFinTech/Linkis/wiki/Java-SDK%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
