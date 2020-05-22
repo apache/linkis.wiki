@@ -3,9 +3,9 @@
 ## 1. 引入依赖模块
 ```
 <dependency>
-  <groupId>com.webank.wedatasphere.Linkis</groupId>
-  <artifactId>Linkis-ujes-client</artifactId>
-  <version>0.6.0</version>
+  <groupId>com.webank.wedatasphere.linkis</groupId>
+  <artifactId>linkis-ujes-client</artifactId>
+  <version>0.9.3</version>
 </dependency>
 ```
 ## 2. 建立测试类
