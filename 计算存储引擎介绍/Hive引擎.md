@@ -66,7 +66,7 @@ Hive引擎的启动，需要依赖以下的Linkis微服务:
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Linkis的Hive引擎与底层hive进行交互主要是通过HiveEngineExecutor这个类，该类是由HiveEngineExecutorFactory这个bean进行实例化。
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;HiveEngineExecutor实现的executeLine接口中，Linkis通过使用的hive提供的CommandProcessFactory类，传入本地的hive的配置信息，得到一个org.apache.hadoop.hive.ql.Driver类，Driver类提供了API帮助提交用户的脚本代码到集群中执行。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;HiveEngineExecutor实现的executeLine接口中，Linkis通过使用的hive提供的CommandProcessorFactory类，传入本地的hive的配置信息，得到一个org.apache.hadoop.hive.ql.Driver类，Driver类提供了API帮助提交用户的脚本代码到集群中执行。
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Driver在提交hive sql代码之后，有提供执行是否成功以及获取成功之后获取结果集的API。如果执行成功,借助Linkis提供的统一存储服务，将结果集存储到指定的目录当中以供用户查看。
 
