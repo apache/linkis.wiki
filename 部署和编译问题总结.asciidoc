@@ -175,3 +175,11 @@ caused by: java.lang.NoSuchMethodError: org.json4s.jackson.jsonMethod$
 * 23. 关于用户在hive里面配置的额外包的问题
 
 linkis的hive-engine编译出来是不会带有用户额外包的，比如hive的hook，udf等。用户需要手动拷贝相关包到linkis-ujes-hive-engineManager/lib目录
+ 
+* 24. 如何初始化系统UDF/方法函数
+1. 系统初次查看UDF模块时，会自动初始化系统函数的目录，在linkis_udf_tree表中，找到name是“系统函数”，category是udf的记录，拿到id。（方法函数的话，category是function）
+2. 在linkis_udf表中，插入记录，比如：
+        INSERT INTO `linkis_udf` (id,create_user,udf_name,udf_type,path,register_format,use_format,description,is_expire,is_shared,tree_id,create_time,update_time) VALUES (0,'sys','abs',0,'','','Column abs(Column e)','Computes the absolute value',false,false,29,now(),now());
+        其中，tree_id必须是上一步中拿到的id。
+        udf_type是数字，Jar包UDF是0，Python UDF是1，Scala UDF是2，Python方法函数是3，Scala方法函数是4
+        path是jar包或函数脚本路径，register_format是函数注册语句（将在引擎初始化阶段执行）
