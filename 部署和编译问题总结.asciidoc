@@ -183,3 +183,6 @@ linkis的hive-engine编译出来是不会带有用户额外包的，比如hive�
         其中，tree_id必须是上一步中拿到的id。
         udf_type是数字，Jar包UDF是0，Python UDF是1，Scala UDF是2，Python方法函数是3，Scala方法函数是4
         path是jar包或函数脚本路径，register_format是函数注册语句（将在引擎初始化阶段执行）
+* 25. 如何适配mysql8
+1. 升级mysql-connector的jar包到匹配的版本
+2. 如果未开启SSL，在jdbc连接url配置的最后加上&useSSL=false
