@@ -39,7 +39,7 @@ hive.meta.user=
 hive.meta.password=
 ```
 
-* 6.Scriptis的右侧刷不出来数据库，一直在刷新中：
+* 6.Scriptis的右侧刷不出来数据库，一直在刷新中：需要注意的是linkis的metadata暂时不支持对接sentry和Ranger只支持hive原生的权限控制
 
 &nbsp;&nbsp;&nbsp;&nbsp;这是因为右侧的数据库我们是限制了权限的，而这个依赖hive开启授权访问：
 hive.security.authorization.enabled=true; 
