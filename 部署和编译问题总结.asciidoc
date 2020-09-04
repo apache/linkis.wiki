@@ -186,3 +186,14 @@ linkis的hive-engine编译出来是不会带有用户额外包的，比如hive�
 * 25. 如何适配mysql8
 1. 升级mysql-connector的jar包到匹配的版本
 2. 如果未开启SSL，在jdbc连接url配置的最后加上&useSSL=false
+
+* 26. 执行任务时报获取队列信息异常
+这个时因为linkis-resourcemanager异常导致，可以看该服务的日志。问题原因一般是：
+1. 在管理台配置的队列错误，队列在yarn里面不存在
+2. linkis-resourcemanager解析Yarn的rest信息失败
+
+* 27. 执行任务时报EM并没有在RM注册，这个是因为RM异常停止过，导致该EM没有注册
+解决办法：重启对应的engineManager服务
+
+* 28.在跑linkis的计算任务时，启动engine的过程只前端报出资源不足
+该问题需要定位找原因，需要查看对应的enginemanager的linkis.out日志，这个日志会有启动engine的日志信息，可以在报错后往上翻日志，一般会有错误信息，主要看caued by信息
