@@ -197,3 +197,7 @@ linkis的hive-engine编译出来是不会带有用户额外包的，比如hive�
 
 * 28.在跑linkis的计算任务时，启动engine的过程只前端报出资源不足
 该问题需要定位找原因，需要查看对应的enginemanager的linkis.out日志，这个日志会有启动engine的日志信息，可以在报错后往上翻日志，一般会有错误信息，主要看caued by信息
+
+* 29. 在跑Spark任务时，resourceManager报获取队列异常
+详细信息：Caused by: java.lang.ClassCastException: org.json4s.JsonAST$JDouble cannot be cast to org.json4s,JsonAST$JDecimal
+解决办法见：https://github.com/WeBankFinTech/Linkis/issues/486
