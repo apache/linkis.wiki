@@ -93,15 +93,13 @@
 
 ## 交流贡献
 
-* [FAQ](https://github.com/WeBankFinTech/Linkis/wiki/FAQ)
-
 * [Ask a question](http://stackoverflow.com/search?q=Linkis)
 
 * [Submit an issue](https://github.com/WeBankFinTech/Linkis/issues/new/choose)
 
 ## 升级文档
+
 * [Linkis从0.9.0升级到0.9.1指南](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E4%BB%8E0.9.0%E5%8D%87%E7%BA%A7%E5%88%B00.9.1%E6%8C%87%E5%8D%97)
 
 ## 发布日志
 
-* [0.6.0 release log](https://github.com/WeBankFinTech/Linkis/wiki/0.6.0-release-log)
