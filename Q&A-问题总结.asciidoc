@@ -201,3 +201,7 @@ linkis的hive-engine编译出来是不会带有用户额外包的，比如hive�
 * 29. 在跑Spark任务时，resourceManager报获取队列异常
 详细信息：Caused by: java.lang.ClassCastException: org.json4s.JsonAST$JDouble cannot be cast to org.json4s,JsonAST$JDecimal
 解决办法见：https://github.com/WeBankFinTech/Linkis/issues/486
+
+* 30. scriptis执行spark sql，单纯查询hive中的数据库数，但在请求资源时出错。linkis-ujes-spark-enginemanager日志打印说请求队列资源时，队列实例数/CPU/内存超过限制
+如果是队列内存和CPU数超过了限制：这个由两个解决办法，1.修改对应yarn队列的资源，调大cpu和内存  2.在前端管理台--设置--数据开发--spark 修改执行器实例并发数和执行器内存来降低单次查询的资源
+如果是队列实例数超了：1. 首先确认在前端管理台--设置--通用设置 引擎最大并发数是否过小，可以调大 2. 可以双击右下角小方块--点击引擎管理器是不是有多个spark引擎启动了，如果是可以kill绿色的。
