@@ -1,4 +1,8 @@
-* 1. 登录Scriptis时报根目录不存在，存在工作空间和HDFS两个跟目录：
+* 1. [Scriptis][工作空间]登录Scriptis时报根目录不存在，存在工作空间和HDFS两个跟目录：
+
+*错误信息:* 在登录进入后，前端弹出如下信息(用户本地目录不存在，请联系管理员添加)
+
+*解决办法:*
 
 &nbsp;&nbsp;&nbsp;&nbsp;第一先确认linkis-publicservice的conf目录下linkis.properties参数：wds.linkis.workspace.filesystem.localuserrootpath=file:///tmp/linkis/  是不是file://开头。 
 
@@ -6,33 +10,43 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;再确认/tmp/linkis目录下是不是有用户目录，这里的用户是指前端登录用户，比如hadoop用户登录，那么要建立：/tmp/linkis/hadoop目录，如果目录存在确认目录权限登录用户可以操作，如果还是不行可以参考publicservice的报错，错误会说明权限还是路径问题
 
-* 2.怎么调整任务使用的yarn队列：
+* 2.[管理台][设置]怎么调整任务使用的yarn队列：
 
-&nbsp;&nbsp;&nbsp;&nbsp;如果跑Spark任务和Hive的Mapreduce任务时报队列不存在，可以在前端--管理台--设置--队列
+*错误信息:* 执行sql任务时报1.获取Yarn队列信息异常 或者 用户XX不能提交到队列
 
-* 3. 服务报没有读取到HADOOP_CONF_DIR是因为java应用没有读取到该环境变量
+*解决办法:*
+
+&nbsp;&nbsp;&nbsp;&nbsp;，可以在前端--管理台--设置--通用设置--Yarn队列  配置登录用户有权限的队列
+
+* 3. [配置]服务报没有读取到HADOOP_CONF_DIR是因为对应服务没有读取到该环境变量
+
+*错误信息:* `HDFS configuration was not read, please configure hadoop.config.dir or add env:HADOOP_CONF_DIR`
+
+*解决办法:*
 
 &nbsp;&nbsp;&nbsp;&nbsp;可以通过配置对应服务的conf目录下的linkis.properties和linkis-engine.properties(EM才有)   hadoop.config.dir参数
 
 ```
+常见基础环境变量
 hadoop.config.dir=/appcom/config/hadoop-config
 spark.config.dir=/appcom/config/spark-config
 hive.config.dir=/appcom/config/hive-config
 ```
 
-&nbsp;&nbsp;&nbsp;&nbsp;另外正常如果环境变量有配置，应该是可以在Java应用里面读取到环境变量的，可以在~/.bashrc进行配置
+* 4. 在跑Spark任务时，resourceManager报获取队列异常
 
+详细信息：Caused by: java.lang.ClassCastException: org.json4s.JsonAST$JDouble cannot be cast to org.json4s,JsonAST$JDecimal
 
-
-* 4.查询时报资源不足，异常中有ResourceManager的信息，需要查看linkis-ResourceManager的日志：
-
-&nbsp;&nbsp;&nbsp;&nbsp;一般是因为ResourceManager的YarnUtils报出来的，该类实例化时需要依赖yarn-site.xml配置文件，需要配置hadoop.config.dir
+解决办法见：https://github.com/WeBankFinTech/Linkis/issues/486
 
 
 * 5.Scriptis的右侧刷不出来数据库，报异常
 
-&nbsp;&nbsp;&nbsp;&nbsp;linkis-metatdata报没有读取到HIVE_CONF_DIR的错误:
-配置linkis-metadata的参数：对应为元数据库的JDBC连接串
+*错误信息:* 失败去获取数据库表信息，前端数据库tab展示报错
+
+*解决办法:*
+
+&nbsp;&nbsp;&nbsp;&nbsp;这个第一个原因可能是linkis-metatdata服务没有读取到HIVE_CONF_DIR的错误，可以通过配置linkis-metadata的参数：对应为元数据库的JDBC连接串
 ```
 hive.meta.url=
 hive.meta.user=
@@ -41,60 +55,93 @@ hive.meta.password=
 
 * 6.Scriptis的右侧刷不出来数据库，一直在刷新中：需要注意的是linkis的metadata暂时不支持对接sentry和Ranger只支持hive原生的权限控制
 
+*错误信息:* 前端数据库tab一直处于刷新状态
+
+*解决办法:*
+
 &nbsp;&nbsp;&nbsp;&nbsp;这是因为右侧的数据库我们是限制了权限的，而这个依赖hive开启授权访问：
 hive.security.authorization.enabled=true; 
-可以参考：https://blog.csdn.net/yancychas/article/details/84202400，如果配置了该参数还没有的话，那就需要给这个用户授予相应的库表权限，执行grant语句，可以参考相同的链接授权部分。
-
-&nbsp;&nbsp;&nbsp;&nbsp;如果不想开启可以修改：com/webank/wedatasphere/linkis/metadata/hive/dao/impl/HiveMetaDao.xml的sql去掉权限控制部分
-
-以hadoop为例：
+具体可以参考：https://blog.csdn.net/yancychas/article/details/84202400，开启如果配置了该参数还没有的话，那就需要给这个用户授予相应的库表权限，执行grant语句，可以参考相同的链接授权部分。
+```
+授权参考以hadoop为例:
 进入hive client 查看hadoop用户数据库授权情况：
 show grant user hadoop on database default;
 给用户数据库授权情况：
 grant all on database default to user hadoop;
+```
+&nbsp;&nbsp;&nbsp;&nbsp;如果不想开启权限控制，即每个用户都可以看到库表，可以修改：com/webank/wedatasphere/linkis/metadata/hive/dao/impl/HiveMetaDao.xml的sql去掉权限控制部分
 
-* 7.在页面上查询hive后，查询出来的数据有问题，只有一个default库
+* 7. scriptis执行spark sql，单纯查询hive中的数据库数，但在请求资源时出错。
 
-&nbsp;&nbsp;&nbsp;&nbsp;这是因为linkis-ujes-hive-enginemanager没有读取到hive的环境变量：HIVE_CONF_DIR
-可以配置linkis-engine.properties 的hive.config.dir指向hive的配置文件目录
+*错误信息:* 
+linkis-ujes-spark-enginemanager日志打印说请求队列资源时，队列实例数/CPU/内存超过限制
+
+*解决办法:*
+如果是队列内存和CPU数超过了限制：这个由两个解决办法，1.修改对应yarn队列的资源，调大cpu和内存  2.在前端管理台--设置--数据开发--spark 修改执行器实例并发数和执行器内存来降低单次查询的资源
+如果是队列实例数超了：1. 首先确认在前端管理台--设置--通用设置 引擎最大并发数是否过小，可以调大 2. 可以双击右下角小方块--点击引擎管理器是不是有多个spark引擎启动了，如果是可以kill绿色的。
+
 
 * 8.Hive查询的时候报：找不到zk相关的类比如：org.apache.curator.*
+
+*错误信息:* 执行hive任务时，日志报找不到org.apache.curator.*开头的类，classNotFound
+
+*解决办法:*
 
 &nbsp;&nbsp;&nbsp;&nbsp;这是因为开启了hive事务，可以在linkis的机器上面修改hive-site.xml关掉事务配置
 参考hive事务：https://www.jianshu.com/p/aa0f0fdd234c
 
 * 9.修改Hadoop版本编译时报错，没有明显的错误日志
-
-&nbsp;&nbsp;&nbsp;&nbsp;可以看编译错误的上面的warn级别的提示，这是因为我们为了防止包冲突在每个服务的assembly的配置文件里面distribution.xml 加了excludes排除标签，注释掉即可以编译通过。或者可以通过修改assembly的配置文件distribution.xml这个参数为false： <useStrictFiltering>false</useStrictFiltering>
+*错误信息:* 编译报错误，然后在错误后返回前面有warn级别提示模块信息
+*解决办法:*
+&nbsp;&nbsp;&nbsp;&nbsp;可以看编译错误的上面的warn级别的提示，这是因为我们为了防止包冲突在每个服务的assembly的配置文件里面distribution.xml 加了excludes排除某些模块，注释掉对应模块可以编译通过。或者可以通过修改assembly的配置文件distribution.xml这个参数为false： <useStrictFiltering>false</useStrictFiltering>
 
 * 10.关于怎么查看是哪个微服务出错导致失败，比如如下错误：
+
+*错误信息:* 
 ```
 ERROR DWCException{errCode=20010, desc='EngineManagerErrorException: errCode: 20019 ,desc: init engine failed! Unknown error, please ask admin for help. ,ip: 127.0.0.1 ,port: 12007 ,serviceKind: hiveEngineManager', ip='127.0.0.1', port=12008, serviceKind='hiveEntrance'}
 ```
+
+*解决办法:*
 当看到上述的堆栈时，我们首先可用通过errCode=20010，去代码里面搜索20010判断是哪个服务出错，如果找不到可以继续通过判断第一个serviceKind: hiveEngineManager，比如这里可以判断出是hiveEngineManager报错导致，那我们就去linkis-ujes-hive-engineManager/logs/linkis.out里面去找错误日志，寻找具体错误
 
 
 * 11.执行查询的时候启动engine报错：
 
+*错误信息:* 
 ```
 java.io.IOException: Cannot run program "/tmp/rootScript.sh": error=2, No such file or directory
 ```
 
+*解决办法:*
 文件其实存在且有权限执行，这是因为没有安装expect导致的，可以通过`sudo yum -y install expect`
 
-* 12.CDH编译出来的包提交任务后报404，not found，服务都正常启动，这是因为cdh打出来的包中存在jasper-*相关的包，导致请求出错
-到服务的lib下面删掉这些包即可：`rm jasper-*`
+* 12.CDH编译出来的包提交任务后报404，not found，服务都正常启动
 
-* 13.因为Linkis启动enine使用的是expect语法，在脚本中需要命令提示符界面展示为如此[root@localhost ~]#
-如果不是，需要修改，在.bashrc里面配置：export PS1='[\u@\h \W]\$ '
+*错误信息:* 任务执行时日志里面报404
+
+*解决办法:* 
+这是因为cdh打出来的包中存在jasper-*相关的包，导致请求出错，到被请求的服务的lib下面删掉这些包即可：`rm jasper-*`
+
+* 13.引擎启动卡住，看对应linkis-enginemanager的linkis.out日志，存在切换用户后不执行启动引擎命令的情况
+
+*错误信息:* 前端报资源不足，启动引擎失败，em的日志展示切换到sudo - 后不执行后面的引擎启动命令因为Linkis启动engine使用的是expect语法
+
+*解决办法:*
+因为Linkis启动engine使用的是expect语法，在脚本中需要命令提示符界面展示为如此[root@localhost ~]#如果不是，需要修改，可以在root的.bashrc里面配置：export PS1='[\u@\h \W]\$ '
 
 * 14.当出现启动engine的失败日志时：
+
+*错误信息:* 
 ```
 ERROR DWCException{errCode=20010, desc='EngineManagerErrorException: errCode: 20019 ,desc: init engine failed! Unknown error, please ask admin for help. ,ip: 127.0.0.1 ,port: 12007 ,serviceKind: hiveEngineManager', ip='127.0.0.1', port=12008, serviceKind='hiveEntrance'}
 ```
+
+*解决办法:*
 一般出现engine初始化失败时，需要先去看对于的ujes-engineManager的日志，看是什么原因导致，如果没有对应日志再接着去看对应的ujes-entrance的日志，看是不是entrance有问题。一般堆栈会告诉你为什么启动失败，大部分是配置的问题导致或者Jar包冲突导致
 
 * 15.Linkis如何支持kerberos
+
 在linkis中获取Hadoop的FileSystem都是通过HDFSUtils类进行实现的，所以我们将kerberos放在该类，用户可以看下该类的逻辑，现在支持的登录模式如下：
 ```
 if(KERBEROS_ENABLE.getValue) {
@@ -126,19 +173,24 @@ wds.linkis.ldap.proxy.baseDN=dc=webank,dc=com#您的LDAP服务的配置
 用户如果需要执行任务，还需在linux服务器上面建立相应用户名的用户，如果是标准版本该用户需要能执行Spark和hive任务，并需要在本地工作空间和HDFS目录/tmp/linkis建立对应的用户名目录。
 
 * 17.在跑linkis的计算任务时，启动engine的过程只前端报出资源不足，然后对应的enginemanager有错误日志，说找不到对应的服务
-错误如下：
+
+*错误信息:* 
 
 ```
  DWCException{errCode=10051, desc='The instance localhost:9109 of application pythonEngineManager is not exists.', ip='localhost', port=1473, serviceKind='pythonEngine'}
 ```
+
+*解决办法:*
 这个是因为启动的engine不识别该主机名，需要在/etc/hosts里面加上一行配置：ip  hostname
 
 * 18. hadoop 3 +的版本会报如下错：No FileSystem for scheme "hdfs"
 
+*错误信息:* 
 ```
 org.apache.hadoop.fs.UnsupportedFileSystemException: No FileSystem for scheme "hdfs"
 ```
 
+*解决办法:*
 这个是因为hadoop版本从2升级到3后，hdfsclient的包有做改变，在2的版本为hadoop-hdfs，到3后改为hadoop-hdfs-client开头，拷贝到对应的目录即可。另外hadoop3还需要在core-site.xml里面配置：fs.hdfs.impl=org.apache.hadoop.hdfs.DistributedFileSystem
 
 
@@ -150,18 +202,22 @@ org.apache.hadoop.fs.UnsupportedFileSystemException: No FileSystem for scheme "h
 
 * 20. httpclient包冲突导致：`Error creating bean with name 'scopedTarget.eurekaClient' `
 
+*错误信息:* 启动服务时报如下日志，找不到字段INSTANCE
 ```
 Caused by: java.lang.NoSuchFieldError: INSTANCE
 ```
 
+*解决办法:*
 这个是httpclient的包冲突了，在lib目录下grep httpclient-，然后可以只保留httpclient-4.5.4.jar这个包
 
 * 21. Spark版本不一致导致的json4s包冲突问题，报错如下：
 
+*错误信息:* 
 ```
 caused by: java.lang.NoSuchMethodError: org.json4s.jackson.jsonMethod$
 ```
 
+*解决办法:*
 这个是因为Spark jars的json4s和linkis-ujes-spark-enginemanager/lib 包里面的json4s版本不一致，官方发布release时会在后面注明Spark的支持版本，如果不一致会存在该问题。解决办法将Spark jars里面的json4s的包替换掉linkis-ujes-spark-enginemanager/lib 包里面的json4s版本。另外netty包也可能存在冲突，可按Json4s的方法进行处理
 
 * 22. 关于如果报错日志怎么查看问题
@@ -188,20 +244,16 @@ linkis的hive-engine编译出来是不会带有用户额外包的，比如hive�
 2. 如果未开启SSL，在jdbc连接url配置的最后加上&useSSL=false
 
 * 26. 执行任务时报获取队列信息异常
+
 这个时因为linkis-resourcemanager异常导致，可以看该服务的日志。问题原因一般是：
 1. 在管理台配置的队列错误，队列在yarn里面不存在
 2. linkis-resourcemanager解析Yarn的rest信息失败
 
 * 27. 执行任务时报EM并没有在RM注册，这个是因为RM异常停止过，导致该EM没有注册
+
 解决办法：重启对应的engineManager服务
 
 * 28.在跑linkis的计算任务时，启动engine的过程只前端报出资源不足
+
 该问题需要定位找原因，需要查看对应的enginemanager的linkis.out日志，这个日志会有启动engine的日志信息，可以在报错后往上翻日志，一般会有错误信息，主要看caued by信息
 
-* 29. 在跑Spark任务时，resourceManager报获取队列异常
-详细信息：Caused by: java.lang.ClassCastException: org.json4s.JsonAST$JDouble cannot be cast to org.json4s,JsonAST$JDecimal
-解决办法见：https://github.com/WeBankFinTech/Linkis/issues/486
-
-* 30. scriptis执行spark sql，单纯查询hive中的数据库数，但在请求资源时出错。linkis-ujes-spark-enginemanager日志打印说请求队列资源时，队列实例数/CPU/内存超过限制
-如果是队列内存和CPU数超过了限制：这个由两个解决办法，1.修改对应yarn队列的资源，调大cpu和内存  2.在前端管理台--设置--数据开发--spark 修改执行器实例并发数和执行器内存来降低单次查询的资源
-如果是队列实例数超了：1. 首先确认在前端管理台--设置--通用设置 引擎最大并发数是否过小，可以调大 2. 可以双击右下角小方块--点击引擎管理器是不是有多个spark引擎启动了，如果是可以kill绿色的。
