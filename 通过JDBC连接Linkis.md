@@ -6,7 +6,7 @@
 <dependency>
  <groupId>com.webank.wedatasphere.linkis</groupId>
  <artifactId>linkis-ujes-jdbc</artifactId>
- <version>0.9.1</version>
+ <version>${linkis.version}</version>
  </dependency>
 ```
 **注意:** 该模块还没有deploy到中央仓库，需要在ujes/jdbc目录里面执行`mvn install -Dmaven.test.skip=true`进行本地安装。
