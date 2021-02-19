@@ -9,7 +9,7 @@
  <version>0.9.1</version>
  </dependency>
 ```
-注意如果引入不到该jar包，需要在ujes/jdbc目录里面执行`mvn install -Dmaven.test.skip=true`进行本地安装
+**注意:** 该模块还没有deploy到中央仓库，需要在ujes/jdbc目录里面执行`mvn install -Dmaven.test.skip=true`进行本地安装。
 
 **第二种方式通过打包和编译：**
 1. 在Linkis项目中进入到ujes/jdbc目录然后在终端输入指令进行打包`mvn assembly:assembly -Dmaven.test.skip=true`
