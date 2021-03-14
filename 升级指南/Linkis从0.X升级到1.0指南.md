@@ -2,7 +2,7 @@
 
 ## 1. 注意事项
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**如果您是首次接触并使用Linkis，您可以忽略该章节；如果您已经是 Linkis 的使用用户，安装或升级前建议先阅读：[Linkis1.0 与 Linkis0.X 的区别简述]()**。
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**如果您是首次接触并使用Linkis，您可以忽略该章节；如果您已经是 Linkis 的使用用户，安装或升级前建议先阅读：[Linkis1.0 与 Linkis0.X 的区别简述](https://github.com/WeBankFinTech/Linkis/wiki/Linkis1.0%E4%B8%8ELinkis0.X%E7%9A%84%E5%8C%BA%E5%88%AB%E7%AE%80%E8%BF%B0)**。
 
 ## 2. 服务升级安装
 
@@ -26,7 +26,7 @@ Please input the choice: ## choice 1
 
 ### 3.1 表结构修改部分：
 
-linkis_task:新增了submit_user和label_json字段，更新语句是：
+&nbsp;&nbsp;&nbsp;&nbsp;  linkis_task 表新增了submit_user和label_json字段，更新语句是：
 
 ```mysql-sql
     ALTER TABLE linkis_task ADD submit_user varchar(50) DEFAULT NULL COMMENT 'submitUser name';
@@ -47,17 +47,17 @@ linkis_task:新增了submit_user和label_json字段，更新语句是：
 
 ### 3.3 publicservice-Configuration表修改
 
-为了支持Linkis1.X 的全标签化能力，configuration模块相关数据表已全部升级为标签化，和0.X的Configuration表完全不同，需要重新执行建表语句和初始化语句。
+&nbsp;&nbsp;&nbsp;&nbsp;  为了支持Linkis1.X 的全标签化能力，configuration模块相关数据表已全部升级为标签化，和0.X的Configuration表完全不同，需要重新执行建表语句和初始化语句。
 
-这意味着，**Linkis0.X 用户已有的引擎配置参数，已无法迁移到Linkis1.0之中**（建议用户重新配置一次引擎参数）。
+&nbsp;&nbsp;&nbsp;&nbsp;  这意味着，**Linkis0.X 用户已有的引擎配置参数，已无法迁移到Linkis1.0之中**（建议用户重新配置一次引擎参数）。
 
-执行建表语句如下：
+&nbsp;&nbsp;&nbsp;&nbsp;  执行建表语句如下：
 
 ```mysql-sql
     source linkis_configuration.sql
 ```
 
-执行初始化语句，因为 Linkis1.0 支持对接多版本的引擎，所以执行初始化语句时，一定需要修改对应引擎的版本，如下所示。
+&nbsp;&nbsp;&nbsp;&nbsp;  执行初始化语句，因为 Linkis1.0 支持对接多版本的引擎，所以执行初始化语句时，一定需要修改对应引擎的版本，如下所示。
 
 ```mysql-sql
     vim linkis_configuration_dml.sql
