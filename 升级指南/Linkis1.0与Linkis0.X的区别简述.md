@@ -66,9 +66,9 @@ Linkis EngineConnPluginServer 支持以插件的形式动态加载 EngineConnPlu
 
 ## 5. Linkis EngineConn简介
 
-EngineConn，即原 Engine 模块，作为 Linkis 与底层计算存储引擎进行连接和交互的实际单元，是 Linkis 提供计算存储能力的基础。
+&nbsp;&nbsp;&nbsp;&nbsp;  EngineConn，即原 Engine 模块，作为 Linkis 与底层计算存储引擎进行连接和交互的实际单元，是 Linkis 提供计算存储能力的基础。
 
-Linkis1.0 的 EngineConn 主要由 EngineConn 和 Executor构成。其中：
+&nbsp;&nbsp;&nbsp;&nbsp;  Linkis1.0 的 EngineConn 主要由 EngineConn 和 Executor构成。其中：
 
 a)	EngineConn 为连接器，包含引擎与具体集群的会话信息。它只是起到一个连接，一个客户端的作用，并不真正的去执行计算。
 
@@ -80,6 +80,6 @@ c)	Executor 通过 EngineConn 中的会话信息进行创建，一个引擎类�
 d)	采用 Executor 和 EngineConn 分离的方式的好处是，可以避免 Receiver 耦合业务逻辑，本身只保留 RPC 通信功能。将服务分散在多个 Executor 模块中，并且抽象成几大类引擎：交互式计算引擎、流式引擎、一次性引擎等等可能用到的，构建成统一的引擎框架，便于后期的扩充。
 这样不同类型引擎可以根据需要分别加载其中需要的能力，大大减少引擎实现的冗余。
 
-如下图所示：
+&nbsp;&nbsp;&nbsp;&nbsp;  如下图所示：
 
 ![Linkis EngineConn架构图]()
