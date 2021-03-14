@@ -21,7 +21,7 @@
 
 ## 上层应用如何接入
 
-* [Java SDK文档](https://github.com/WeBankFinTech/Linkis/wiki/Java-SDK%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
+* [Linkis-0.X Java SDK文档](https://github.com/WeBankFinTech/Linkis/wiki/Linkis-0.X-Java-SDK%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
 
 * [登录文档](https://github.com/WeBankFinTech/Linkis/wiki/%E7%99%BB%E5%BD%95%E6%96%87%E6%A1%A3)
 
