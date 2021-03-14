@@ -233,4 +233,4 @@ Linkis1.0 默认已适配的引擎列表如下：
   如下图，如您的Eureka主页出现以下微服务，则表示服务都启动成功，可以正常对外提供服务了：
 
    
-![linkis_eureka]()
+![Linkis1.0_Eureka](https://github.com/WeBankFinTech/Linkis/blob/dev-1.0.0/images/zh_CN/Linkis1.0/installation/Linkis1.0-services-list.png)
