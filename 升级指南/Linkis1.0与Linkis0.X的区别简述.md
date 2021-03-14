@@ -16,11 +16,11 @@ Linkis EngineConnPluginServer 支持以插件的形式动态加载 EngineConnPlu
 
 &nbsp;&nbsp;&nbsp;&nbsp;  Linkis0.X 微服务列表如下：
 
-![0.X-linkis]()
+![Linkis0.X服务列表]()
 
 &nbsp;&nbsp;&nbsp;&nbsp;  Linkis1.0 微服务列表如下：
 
-![1.0-linkis]()
+![Linkis1.0服务列表]()
 
 &nbsp;&nbsp;&nbsp;&nbsp;  从上面两个图中看，Linkis1.0 将服务分为了三类服务：计算治理（英文缩写CG）/微服务治理（MG）/公共增强服务(PS)。其中：
 
@@ -63,3 +63,23 @@ Linkis EngineConnPluginServer 支持以插件的形式动态加载 EngineConnPlu
 &nbsp;&nbsp;&nbsp;&nbsp;  EngineConnPlugin 提供了 Server 服务，用于启动和加载所有的引擎插件，以下给出了一个新引擎启动，访问了 EngineConnPlugin-Server 的全部流程：
 
 ![Linkis 引擎启动流程]()
+
+## 5. Linkis EngineConn简介
+
+EngineConn，即原 Engine 模块，作为 Linkis 与底层计算存储引擎进行连接和交互的实际单元，是 Linkis 提供计算存储能力的基础。
+
+Linkis1.0 的 EngineConn 主要由 EngineConn 和 Executor构成。其中：
+
+a)	EngineConn 为连接器，包含引擎与具体集群的会话信息。它只是起到一个连接，一个客户端的作用，并不真正的去执行计算。
+
+b)	Executor 为执行器，作为真正的计算场景执行器，是实际的计算逻辑执行单元，也对引擎各种具体能力的抽象，例如提供加锁、访问状态、获取日志等多种不同的服务。
+
+c)	Executor 通过 EngineConn 中的会话信息进行创建，一个引擎类型可以支持多种不同种类的计算任务，每种对应一个 Executor 的实现，计算任务将被提交到对应的 Executor 进行执行。
+这样，同一个引擎能够根据不同的计算场景提供不同的服务。比如常驻式引擎启动后不需要加锁，一次性引擎启动后不需要支持 Receiver 和访问状态等。
+
+d)	采用 Executor 和 EngineConn 分离的方式的好处是，可以避免 Receiver 耦合业务逻辑，本身只保留 RPC 通信功能。将服务分散在多个 Executor 模块中，并且抽象成几大类引擎：交互式计算引擎、流式引擎、一次性引擎等等可能用到的，构建成统一的引擎框架，便于后期的扩充。
+这样不同类型引擎可以根据需要分别加载其中需要的能力，大大减少引擎实现的冗余。
+
+如下图所示：
+
+![Linkis EngineConn架构图]()
