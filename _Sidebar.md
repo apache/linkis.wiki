@@ -1,16 +1,18 @@
 ## 快速使用
 
-* [如何快速安装使用Linkis](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8Linkis)
+* [如何快速安装使用Linkis-1.0-RC1](https://github.com/WeBankFinTech/Linkis/wiki/)
+
+* [如何快速安装使用Linkis-0.X](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8Linkis)
 
 * [Q&A 问题总结](https://github.com/WeBankFinTech/Linkis/wiki/Q&A-%E9%97%AE%E9%A2%98%E6%80%BB%E7%BB%93)
 
-## 编译部署手册
+## Linkis-0.X编译部署手册
 
-* [如何编译Linkis](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E7%BC%96%E8%AF%91%E6%96%87%E6%A1%A3)
+* [如何编译Linkis-0.X](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E7%BC%96%E8%AF%91%E6%96%87%E6%A1%A3)
 
-* [如何安装Linkis某个服务](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%AE%89%E8%A3%85Linkis%E6%9F%90%E4%B8%AA%E6%9C%8D%E5%8A%A1)
+* [如何安装Linkis-0.X某个服务](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%AE%89%E8%A3%85Linkis%E6%9F%90%E4%B8%AA%E6%9C%8D%E5%8A%A1)
 
-* [如何启动Linkis某个服务](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%90%AF%E5%8A%A8Linkis%E6%9F%90%E4%B8%AA%E6%9C%8D%E5%8A%A1)
+* [如何启动Linkis-0.X某个服务](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%90%AF%E5%8A%A8Linkis%E6%9F%90%E4%B8%AA%E6%9C%8D%E5%8A%A1)
 
 * [生产部署参考指南](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E7%94%9F%E4%BA%A7%E9%83%A8%E7%BD%B2%E5%8F%82%E8%80%83%E6%8C%87%E5%8D%97)
 
@@ -27,7 +29,7 @@
 
 * [通过JDBC连接Linkis](https://github.com/WeBankFinTech/Linkis/wiki/%E9%80%9A%E8%BF%87JDBC%E8%BF%9E%E6%8E%A5Linkis)
 
-## 底层已支持的计算存储引擎
+## Linkis-0.X已支持的计算存储引擎
 
 * [如何快速实现新的底层引擎](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E5%BC%95%E6%93%8E%E5%BC%80%E5%8F%91%E6%96%87%E6%A1%A3)
 
@@ -37,7 +39,7 @@
 
 * [Python引擎介绍](https://github.com/WeBankFinTech/Linkis/wiki/Python%E5%BC%95%E6%93%8E)
 
-## 架构文档
+## Linkis-0.X架构文档
 
 * [Linkis源码层级结构详解](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E6%BA%90%E7%A0%81%E5%B1%82%E7%BA%A7%E7%BB%93%E6%9E%84%E8%AF%A6%E8%A7%A3)
 
@@ -69,7 +71,7 @@
   
   - [结果集文件存储方案——Dolphin文件](https://github.com/WeBankFinTech/Linkis/wiki/%E7%BB%93%E6%9E%9C%E9%9B%86%E6%96%87%E4%BB%B6%E5%AD%98%E5%82%A8%E6%96%B9%E6%A1%88%E2%80%94%E2%80%94Dolphin%E6%96%87%E4%BB%B6)
 
-## 开发规范
+## Linkis-0.X开发规范
 
 * [如何Debug Linkis](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E5%92%8CDSS%E8%B0%83%E8%AF%95%E6%96%87%E6%A1%A3)
 
