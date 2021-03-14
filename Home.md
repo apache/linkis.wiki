@@ -18,9 +18,9 @@ Based on the concept of the computation middleware architecture of Linkis, we ha
 
 Common Documents：
 
-- [**Quick Start Linkis-1.0.0-RC1**](https://github.com/WeBankFinTech/Linkis/wiki/)
+- [**Quick Start Linkis-1.0.0-RC1**](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8Linkis-1.0-RC1)
 
-- [Quick Start Linkis-0.X](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8Linkis)
+- [Quick Start Linkis-0.X](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8Linkis-0.X)
 
 - [How to Compile Linkis](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E7%BC%96%E8%AF%91%E6%96%87%E6%A1%A3)
 
