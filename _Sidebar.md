@@ -2,7 +2,7 @@
 
 * [如何快速安装使用Linkis](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8Linkis)
 
-* [部署和编译问题总结](https://github.com/WeBankFinTech/Linkis/wiki/%E9%83%A8%E7%BD%B2%E5%92%8C%E7%BC%96%E8%AF%91%E9%97%AE%E9%A2%98%E6%80%BB%E7%BB%93)
+* [Q&A 问题总结](https://github.com/WeBankFinTech/Linkis/wiki/Q&A-%E9%97%AE%E9%A2%98%E6%80%BB%E7%BB%93)
 
 ## 编译部署手册
 
@@ -11,6 +11,9 @@
 * [如何安装Linkis某个服务](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%AE%89%E8%A3%85Linkis%E6%9F%90%E4%B8%AA%E6%9C%8D%E5%8A%A1)
 
 * [如何启动Linkis某个服务](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%90%AF%E5%8A%A8Linkis%E6%9F%90%E4%B8%AA%E6%9C%8D%E5%8A%A1)
+
+* [生产部署参考指南](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E7%94%9F%E4%BA%A7%E9%83%A8%E7%BD%B2%E5%8F%82%E8%80%83%E6%8C%87%E5%8D%97)
+
 
 ## 上层应用如何接入
 
@@ -68,7 +71,7 @@
 
 ## 开发规范
 
-* [如何Debug Linkis](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95Debug-Linkis)
+* [如何Debug Linkis](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E5%92%8CDSS%E8%B0%83%E8%AF%95%E6%96%87%E6%A1%A3)
 
 * [开发规范说明](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E5%BC%80%E5%8F%91%E8%A7%84%E8%8C%83%E8%AF%B4%E6%98%8E)
 
@@ -90,15 +93,13 @@
 
 ## 交流贡献
 
-* [FAQ](https://github.com/WeBankFinTech/Linkis/wiki/FAQ)
-
 * [Ask a question](http://stackoverflow.com/search?q=Linkis)
 
 * [Submit an issue](https://github.com/WeBankFinTech/Linkis/issues/new/choose)
 
 ## 升级文档
+
 * [Linkis从0.9.0升级到0.9.1指南](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E4%BB%8E0.9.0%E5%8D%87%E7%BA%A7%E5%88%B00.9.1%E6%8C%87%E5%8D%97)
 
 ## 发布日志
 
-* [0.6.0 release log](https://github.com/WeBankFinTech/Linkis/wiki/0.6.0-release-log)
