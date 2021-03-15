@@ -163,8 +163,23 @@ Linkis1.0 默认已适配的引擎列表如下：
     ##如果您编译的包修改了hive不是的版本，一定要修改以下参数
     #HIVE_VERSION=2.3.3
 ```
+### f. 引擎版本设置
 
-### f. 修改数据库配置 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;如果您是自己编译的包，并修改了pom中的Spark或Hive的版本号，因为Linkis1.0后支持运行多版本的引擎，所以一定需要注意Spark和Hive的版本参数修改：
+```bash
+     vi conf/linkis-env.sh
+```
+        
+```properties
+    ##需要修改对应的版本并去掉注释
+    ##如果您编译的包修改了Spark的版本好，一定要修改以下参数
+    #SPARK_VERSION=3.1.1
+
+    ##如果您编译的包修改了hive不是的版本，一定要修改以下参数
+    #HIVE_VERSION=2.3.3
+```
+
+### g. 修改数据库配置 
 
 ```bash   
     vi conf/db.sh 
