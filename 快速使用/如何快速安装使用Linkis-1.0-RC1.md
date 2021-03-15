@@ -157,10 +157,10 @@ Linkis1.0 默认已适配的引擎列表如下：
     #LDAP_URL=ldap://localhost:1389/ 
     #LDAP_BASEDN=dc=webank,dc=com
     
-    ##如果spark不是2.4.3的版本需要修改参数：
+    ##如果您编译的包修改了Spark的版本好，一定要修改以下参数
     #SPARK_VERSION=3.1.1
 
-    ##如果hive不是1.2.1的版本需要修改参数：
+    ##如果您编译的包修改了hive不是的版本，一定要修改以下参数
     #HIVE_VERSION=2.3.3
 ```
 
