@@ -23,7 +23,7 @@
 
 ## 上层应用如何接入
 
-* [Linkis1.0用户使用文档](https://github.com/WeBankFinTech/Linkis/wiki/Linkis1.0%E7%94%A8%E6%88%B7%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
+* [**Linkis1.0用户使用文档**](https://github.com/WeBankFinTech/Linkis/wiki/Linkis1.0%E7%94%A8%E6%88%B7%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
 
 * [Linkis-0.X Java SDK文档](https://github.com/WeBankFinTech/Linkis/wiki/Linkis-0.X-Java-SDK%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
 
