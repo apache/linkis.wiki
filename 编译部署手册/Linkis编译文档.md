@@ -1,11 +1,18 @@
 ## 1.编译整体的Linkis：
 
-   __编译环境要求：__  需要JDK8(**Oracle/Sun**)以上进行编译，**OpenJDK**可能有兼容问题,正在解决中。
+   __编译环境要求：__  需要JDK8以上进行编译，**Oracle/Sun** 和 **OpenJDK**都支持。
 
    从git获取项目代码后，使用maven打包项目安装包。  
    
-   (1) 您可以在最顶层的pom.xml文件，修改Hadoop、Hive、Spark等软件的版本，以适配您公司的大数据环境，具体如下：
-   
+   **请注意**：建议您使用 Hadoop2.7.2、Hive1.2.1、Spark2.4.3 和 Scala2.11.8 对 Linkis 进行编译。
+
+   如果您想使用Hadoop、Hive、Spark的其他版本对Linkis进行编译，您可以进入Linkis源码包根目录，手动修改 pom.xml 文件相关版本信息，具体如下：
+
+```bash
+    cd wedatasphere-linkis-x.x.x
+    vim pom.xml
+```
+
 ```xml
     <properties>
       
@@ -19,31 +26,34 @@
     </properties>
 ```
 
-   (2) **如果您是本地第一次使用，必须在最外层工程pom.xml所在目录先执行以下命令**：
+   (1) **如果您是本地第一次使用，必须在 Linkis 源码包根目录先执行以下命令**：
    
 ```bash
+    cd wedatasphere-linkis-x.x.x
     mvn -N  install
 ```
 
-   (3) 在最外层工程pom.xml所在目录执行以下命令
+   (2) 在Linkis 源码包根目录执行以下命令:
     
 ```bash
+    cd wedatasphere-linkis-x.x.x
     mvn clean install
 ```  
 
-   (4) 获取安装包，在工程的assembly->target目录下：
+   (3) 获取安装包，在工程的assembly->target目录下：
 
-```
-    wedatasphere-linkis-x.x.x-dist.tar.gz
+```bash
+    ls wedatasphere-linkis-x.x.x/assembly/target/wedatasphere-linkis-x.x.x-dist.tar.gz
 ```
 
 ## 2.编译单个服务
    
    从git获取项目代码后，使用maven打包项目安装包。   
 
-（1） **如果您是本地第一次使用，必须在最外层工程pom.xml所在目录先执行以下命令**：
+（1） **如果您是本地第一次使用，必须在 Linkis 源码包根目录先执行以下命令**：
    
 ```bash
+    cd wedatasphere-linkis-x.x.x
     mvn -N  install
 ```
          
@@ -62,5 +72,5 @@
 （4） 获取安装包，在对应模块的->target目录下会有编译好的包：
    
 ```
-    linkis-publicservice.zip
+    ls target/linkis-publicservice.zip
 ```
