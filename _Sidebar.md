@@ -4,13 +4,13 @@
 ## 快速使用
 
 * [Linkis 已编译安装包下载](https://github.com/WeBankFinTech/Linkis/wiki/Download-Linkis-compiled-distributions)  
-* [如何快速安装使用Linkis-1.0-RC1](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8Linkis-1.0-RC1)  
+* [如何快速安装使用Linkis-1.0.0-RC1](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8Linkis-1.0-RC1)  
 * [如何快速安装使用Linkis-0.X](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8Linkis-0.X)  
 * [Q&A 问题总结](https://github.com/WeBankFinTech/Linkis/wiki/Q&A-%E9%97%AE%E9%A2%98%E6%80%BB%E7%BB%93)
 
 ## Linkis 编译部署手册
 
-* [Linkis1.0 EngineConnPlugin新引擎安裝文档](https://github.com/WeBankFinTech/Linkis/wiki/EngineConnPlugin%E5%BC%95%E6%93%8E%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85%E6%96%87%E6%A1%A3)  
+* [Linkis1.0.0 EngineConnPlugin新引擎安裝文档](https://github.com/WeBankFinTech/Linkis/wiki/EngineConnPlugin%E5%BC%95%E6%93%8E%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85%E6%96%87%E6%A1%A3)  
 * [如何编译Linkis-0.X](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E7%BC%96%E8%AF%91%E6%96%87%E6%A1%A3)  
 * [如何安装Linkis-0.X某个服务](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%AE%89%E8%A3%85Linkis%E6%9F%90%E4%B8%AA%E6%9C%8D%E5%8A%A1)  
 * [如何启动Linkis-0.X某个服务](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%90%AF%E5%8A%A8Linkis%E6%9F%90%E4%B8%AA%E6%9C%8D%E5%8A%A1)  
@@ -19,7 +19,7 @@
 
 ## 上层应用如何接入
 
-* [Linkis1.0用户使用文档](https://github.com/WeBankFinTech/Linkis/wiki/Linkis1.0%E7%94%A8%E6%88%B7%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)  
+* [Linkis1.0.0用户使用文档](https://github.com/WeBankFinTech/Linkis/wiki/Linkis1.0%E7%94%A8%E6%88%B7%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)  
 * [Linkis-0.X Java SDK文档](https://github.com/WeBankFinTech/Linkis/wiki/Linkis-0.X-Java-SDK%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)  
 * [登录文档](https://github.com/WeBankFinTech/Linkis/wiki/%E7%99%BB%E5%BD%95%E6%96%87%E6%A1%A3)  
 * [HTTP接入文档](https://github.com/WeBankFinTech/Linkis/wiki/%E4%B8%8A%E5%B1%82%E5%89%8D%E7%AB%AF%E5%BA%94%E7%94%A8HTTP%E6%8E%A5%E5%85%A5%E6%96%87%E6%A1%A3)  
@@ -69,5 +69,5 @@
 
 ## 升级文档
 
-* [Linkis从0.X升级到1.0指南](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E4%BB%8E0.X%E5%8D%87%E7%BA%A7%E5%88%B01.0%E6%8C%87%E5%8D%97)  
+* [Linkis从0.X升级到1.0.0指南](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E4%BB%8E0.X%E5%8D%87%E7%BA%A7%E5%88%B01.0%E6%8C%87%E5%8D%97)  
 * [Linkis从0.9.0升级到0.9.1指南](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E4%BB%8E0.9.0%E5%8D%87%E7%BA%A7%E5%88%B00.9.1%E6%8C%87%E5%8D%97)  
