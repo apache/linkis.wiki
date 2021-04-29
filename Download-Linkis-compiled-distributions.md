@@ -1,0 +1,1 @@
+[Linkis 1.0.0-RC1](https://osp-1257653870.cos.ap-guangzhou.myqcloud.com/WeDatasphere/Linkis/1.0.0-RC1/wedatasphere-linkis-1.0.0-RC1-dist.tar.gz)
