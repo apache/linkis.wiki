@@ -8,7 +8,7 @@
 
 * [Q&A 问题总结](https://github.com/WeBankFinTech/Linkis/wiki/Q&A-%E9%97%AE%E9%A2%98%E6%80%BB%E7%BB%93)
 
-## Linkis-0.X编译部署手册
+## Linkis 编译部署手册
 
 * [**Linkis1.0 EngineConnPlugin新引擎安裝文档**](https://github.com/WeBankFinTech/Linkis/wiki/EngineConnPlugin%E5%BC%95%E6%93%8E%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85%E6%96%87%E6%A1%A3)
 
