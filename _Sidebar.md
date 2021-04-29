@@ -1,5 +1,5 @@
 ## 中文版 | 英文版
-[Linkis-Documentation Repository](https://github.com/WeBankFinTech/Linkis-Doc)
+[Linkis-Doc 文档仓库](https://github.com/WeBankFinTech/Linkis-Doc/tree/master/zh_CN)
 
 ## 快速使用
 
