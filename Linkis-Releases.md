@@ -5,4 +5,4 @@
 [Linkis 0.11.0](https://osp-1257653870.cos.ap-guangzhou.myqcloud.com/WeDatasphere/Linkis/0.11.0/wedatasphere-linkis-0.11.0-dist.tar.gz)  
 
 ### Other versions or source code packages:  
-[Linkis releases](https://github.com/WeBankFinTech/Linkis/releases)
+[All Linkis releases](https://github.com/WeBankFinTech/Linkis/releases)
