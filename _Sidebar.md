@@ -1,3 +1,4 @@
+## 中文版 | 英文版
 ## 快速使用
 
 * [Linkis 已编译安装包下载](https://github.com/WeBankFinTech/Linkis/wiki/Download-Linkis-compiled-distributions)
