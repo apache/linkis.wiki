@@ -1,6 +1,6 @@
 ## 中文版 | [英文版](https://github.com/WeBankFinTech/Linkis-Doc/tree/master/en_US)
 Linkis 1.0版本文档参见：  
-[**Linkis-Doc 文档仓库**](https://github.com/WeBankFinTech/Linkis-Doc/blob/master/zh_CN/SUMMARY.md)
+###[**Linkis-Doc 文档仓库**](https://github.com/WeBankFinTech/Linkis-Doc/blob/master/zh_CN/SUMMARY.md)
 
 ## 快速使用
 
