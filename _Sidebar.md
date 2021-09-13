@@ -5,7 +5,7 @@ Linkis 1.0版本完整文档参见：
 ## 快速使用
 
 * [Linkis 已编译安装包下载](https://github.com/WeBankFinTech/Linkis/wiki/Download-Linkis-compiled-distributions)  
-* [如何快速安装使用Linkis-1.0.0-RC1](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8Linkis-1.0.0-RC1)  
+* [如何快速安装使用](https://github.com/WeBankFinTech/Linkis-Doc/blob/master/zh_CN/Deployment_Documents/%E5%BF%AB%E9%80%9F%E9%83%A8%E7%BD%B2Linkis1.0.md)  
 * [如何快速安装使用Linkis-0.X](https://github.com/WeBankFinTech/Linkis/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8Linkis-0.X)  
 * [Q&A 问题总结](https://github.com/WeBankFinTech/Linkis/wiki/Q&A-%E9%97%AE%E9%A2%98%E6%80%BB%E7%BB%93)
 
@@ -20,12 +20,12 @@ Linkis 1.0版本完整文档参见：
 
 ## 上层应用如何接入
 
-* [Linkis1.0.0用户使用文档](https://github.com/WeBankFinTech/Linkis/wiki/Linkis1.0%E7%94%A8%E6%88%B7%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)  
-* [Linkis-0.X Java SDK文档](https://github.com/WeBankFinTech/Linkis/wiki/Linkis-0.X-Java-SDK%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)  
+* [Linkis1.0.0用户使用文档](https://github.com/WeBankFinTech/Linkis-Doc/blob/master/zh_CN/User_Manual/Linkis1.0%E7%94%A8%E6%88%B7%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3.md)  
+* [Linkis-0.X Java SDK文档](https://github.com/WeBankFinTech/Linkis-Doc/blob/master/zh_CN/User_Manual/Linkis1.0%E7%94%A8%E6%88%B7%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3.md)  
 * [登录文档](https://github.com/WeBankFinTech/Linkis/wiki/%E7%99%BB%E5%BD%95%E6%96%87%E6%A1%A3)  
-* [HTTP接入文档](https://github.com/WeBankFinTech/Linkis/wiki/%E4%B8%8A%E5%B1%82%E5%89%8D%E7%AB%AF%E5%BA%94%E7%94%A8HTTP%E6%8E%A5%E5%85%A5%E6%96%87%E6%A1%A3)  
+* [HTTP接入文档](https://github.com/WeBankFinTech/Linkis-Doc/blob/master/zh_CN/API_Documentations/Linkis%E4%BB%BB%E5%8A%A1%E6%8F%90%E4%BA%A4%E6%89%A7%E8%A1%8CRestAPI%E6%96%87%E6%A1%A3.md)  
 * [WebSocket接入文档](https://github.com/WeBankFinTech/Linkis/wiki/%E4%B8%8A%E5%B1%82%E5%89%8D%E7%AB%AF%E5%BA%94%E7%94%A8WebSocket%E6%8E%A5%E5%85%A5%E6%96%87%E6%A1%A3)  
-* [通过JDBC连接Linkis](https://github.com/WeBankFinTech/Linkis/wiki/%E9%80%9A%E8%BF%87JDBC%E8%BF%9E%E6%8E%A5Linkis)
+* [通过JDBC连接Linkis](https://github.com/WeBankFinTech/Linkis-Doc/blob/master/zh_CN/API_Documentations/%E4%BB%BB%E5%8A%A1%E6%8F%90%E4%BA%A4%E6%89%A7%E8%A1%8CJDBC_API%E6%96%87%E6%A1%A3.md)
 
 ## Linkis-0.X已支持的计算存储引擎
 * [如何快速实现新的底层引擎](https://github.com/WeBankFinTech/Linkis/wiki/Linkis%E5%BC%95%E6%93%8E%E5%BC%80%E5%8F%91%E6%96%87%E6%A1%A3)  
